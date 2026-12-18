@@ -29,10 +29,13 @@ export const LessonParchment: React.FC<LessonParchmentProps> = ({
     for (const noteId of level.newNoteIds) {
       const note = getNoteById(noteId);
       const displayName = formatNoteName(note, player.notationSystem);
+      const showReg = note.registerLabelNb.toLowerCase() !== displayName.toLowerCase();
       list.push({
         kind: 'note',
         noteId,
-        titleNb: `Ny tryllenote: ${displayName} (${note.registerLabelNb})`,
+        titleNb: showReg
+          ? `Ny tryllenote: ${displayName} (${note.registerLabelNb})`
+          : `Ny tryllenote: ${displayName}`,
         bodyNb: note.mnemonicNb,
         tipNb: note.positionHintNb,
         keySignature: level.keySignature,
@@ -281,7 +284,11 @@ export const LessonParchment: React.FC<LessonParchmentProps> = ({
             </div>
           )}
 
-          <div className="mt-5 grid grid-cols-3 gap-3">
+          <div
+            className={`mt-5 grid gap-3 ${
+              warmupOptions.length === 2 ? 'grid-cols-2' : 'grid-cols-3'
+            }`}
+          >
             {warmupOptions.map((opt) => (
               <button
                 key={opt.key}

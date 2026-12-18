@@ -69,6 +69,11 @@ export function App() {
 
   const [stickerToast, setStickerToast] = useState<string | null>(null);
 
+  // Scroll cleanly to top whenever switching screens or tabs
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [activeTab, activeSession?.level.id, activeSession?.stage, Boolean(gameState)]);
+
   // Resume automatically from localStorage + refresh from Supabase
   useEffect(() => {
     let cancelled = false;
