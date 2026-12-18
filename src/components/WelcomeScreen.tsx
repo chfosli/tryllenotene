@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Delete, Loader2, Sparkles, Wand2 } from 'lucide-react';
-import { playSparkleSuccess, unlockAudio } from '../audio/clarinetAudio';
+import { playSparkleSuccess, unlockAudio } from '../audio/cornetAudio';
 import { MAGIC_SYMBOLS, OWL_HOUSES } from '../data/rewards';
 import { loginPlayerRemote, registerPlayerRemote } from '../lib/supabase';
 import type { GameState, NotationSystem, OwlHouse } from '../types/game';
@@ -92,7 +92,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onAuthenticated })
               hat: 'hat_wizard',
               scarf: `scarf_${owlHouse}`,
               accessory: null,
-              clarinet: 'clarinet_classic',
+              instrument: 'cornet_classic',
             }}
             mood="happy"
             size="lg"
@@ -102,7 +102,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onAuthenticated })
             Tryllenotene
           </h1>
           <p className="mt-1.5 text-base font-semibold text-slate-200">
-            Magisk notespill for unge klarinettister ✨
+            Magisk notespill for unge kornettister ✨
           </p>
         </div>
 

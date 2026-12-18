@@ -91,33 +91,7 @@ const NOTE_COLORS: Record<string, string> = {
 };
 
 const rawNotes: NoteDefinition[] = [
-  // ============ LOW CHALUMEAU (World 6) ============
-  {
-    id: 'E3',
-    letter: 'E',
-    accidental: '',
-    octave: 3,
-    staffStep: -7,
-    writtenMidi: 52,
-    color: NOTE_COLORS.E,
-    registerLabelNb: 'Dypeste E',
-    positionHintNb: 'Rett under 3 hjelpelinjer nederst',
-    mnemonicNb: 'Lav E er den aller dypeste tonen på hele klarinetten! Den gjemmer seg helt under tre små hjelpelinjer i fangekjelleren.',
-    fingering: { registerKey: false, thumb: true, lh1: true, lh2: true, lh3: true, rh1: true, rh2: true, rh3: true, extraKeysNb: 'Venstre eller høyre lillefinger (E-klaff)' },
-  },
-  {
-    id: 'F3',
-    letter: 'F',
-    accidental: '',
-    octave: 3,
-    staffStep: -6,
-    writtenMidi: 53,
-    color: NOTE_COLORS.F,
-    registerLabelNb: 'Lav F',
-    positionHintNb: 'På den 3. hjelpelinjen under',
-    mnemonicNb: 'Lav F balanserer helt nede på den tredje hjelpelinjen – tre trinn under notelinjene!',
-    fingering: { registerKey: false, thumb: true, lh1: true, lh2: true, lh3: true, rh1: true, rh2: true, rh3: true, extraKeysNb: 'Lillefinger (F-klaff)' },
-  },
+  // ============ LOW CORNET REGISTER: F#3 - B3 (World 6) ============
   {
     id: 'F#3',
     letter: 'F',
@@ -126,11 +100,25 @@ const rawNotes: NoteDefinition[] = [
     staffStep: -6,
     writtenMidi: 54,
     color: NOTE_COLORS.F,
-    registerLabelNb: 'Lav F#',
-    positionHintNb: 'På 3. hjelpelinje under, med kryss',
-    mnemonicNb: 'Lav F# bor på 3. hjelpelinje under med et kryss som løfter tonen litt opp.',
+    registerLabelNb: 'Dypeste F#',
+    positionHintNb: 'På den 3. hjelpelinjen under, med kryss',
+    mnemonicNb: 'Lav F# er den aller dypeste vanlige tonen på kornetten! Du trykker ned alle tre ventilene (1–2–3).',
     enharmonicId: 'Gb3',
-    fingering: { registerKey: false, thumb: true, lh1: true, lh2: true, lh3: true, rh1: true, rh2: true, rh3: true, extraKeysNb: 'Lillefinger (F#-klaff)' },
+    fingering: { valves: [true, true, true], labelNb: '1 – 2 – 3', tipNb: 'Alle tre ventiler!' },
+  },
+  {
+    id: 'Gb3',
+    letter: 'G',
+    accidental: 'b',
+    octave: 3,
+    staffStep: -5,
+    writtenMidi: 54,
+    color: NOTE_COLORS.G,
+    registerLabelNb: 'Dypeste Gb',
+    positionHintNb: 'Under 2. hjelpelinje, med b',
+    mnemonicNb: 'Lav Gb er tvillingtonen til lav F# – begge bruker alle tre ventilene (1–2–3)!',
+    enharmonicId: 'F#3',
+    fingering: { valves: [true, true, true], labelNb: '1 – 2 – 3', tipNb: 'Tvillingtone til lav F#' },
   },
   {
     id: 'G3',
@@ -141,9 +129,9 @@ const rawNotes: NoteDefinition[] = [
     writtenMidi: 55,
     color: NOTE_COLORS.G,
     registerLabelNb: 'Lav G',
-    positionHintNb: 'Rett under 2. hjelpelinje',
-    mnemonicNb: 'Lav G henger rett under to hjelpelinjer! På klarinetten dekker du alle de seks hovedhullene og tommelen.',
-    fingering: { registerKey: false, thumb: true, lh1: true, lh2: true, lh3: true, rh1: true, rh2: true, rh3: true },
+    positionHintNb: 'Rett under 2 hjelpelinjer nederst',
+    mnemonicNb: 'Lav G henger rett under to hjelpelinjer i kjelleren! På kornetten bruker den ventil 1 og 3.',
+    fingering: { valves: [true, false, true], labelNb: '1 – 3', tipNb: 'Varm, rolig luft!' },
   },
   {
     id: 'G#3',
@@ -155,9 +143,9 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.G,
     registerLabelNb: 'Lav G#',
     positionHintNb: 'Under 2. hjelpelinje, med kryss',
-    mnemonicNb: 'Lav G# er en halv tone lysere enn lav G.',
+    mnemonicNb: 'Lav G# er en halv tone lysere enn lav G og spilles med ventil 2 og 3.',
     enharmonicId: 'Ab3',
-    fingering: { registerKey: false, thumb: true, lh1: true, lh2: true, lh3: true, rh1: true, rh2: true, rh3: true, extraKeysNb: 'Høyre lillefinger (Ab/G#-klaff)' },
+    fingering: { valves: [false, true, true], labelNb: '2 – 3' },
   },
   {
     id: 'Ab3',
@@ -169,9 +157,9 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.A,
     registerLabelNb: 'Lav Ab',
     positionHintNb: 'På 2. hjelpelinje under, med b',
-    mnemonicNb: 'Lav Ab bor på 2. hjelpelinje med en b foran – og klinger likt som lav G#!',
+    mnemonicNb: 'Lav Ab bor på 2. hjelpelinje med en b – og har samme grep (2–3) som lav G#!',
     enharmonicId: 'G#3',
-    fingering: { registerKey: false, thumb: true, lh1: true, lh2: true, lh3: true, rh1: true, rh2: true, rh3: true, extraKeysNb: 'Høyre lillefinger (Ab/G#-klaff)' },
+    fingering: { valves: [false, true, true], labelNb: '2 – 3' },
   },
   {
     id: 'A3',
@@ -183,8 +171,8 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.A,
     registerLabelNb: 'Lav A',
     positionHintNb: 'På den 2. hjelpelinjen under',
-    mnemonicNb: 'Lav A har to små hjelpelinjer – ett trinn under lav B og to streker ned fra systemet!',
-    fingering: { registerKey: false, thumb: true, lh1: true, lh2: true, lh3: true, rh1: true, rh2: true, rh3: false },
+    mnemonicNb: 'Lav A har to små hjelpelinjer under systemet – på kornetten spilles den med ventil 1 og 2!',
+    fingering: { valves: [true, true, false], labelNb: '1 – 2' },
   },
   {
     id: 'Bb3',
@@ -195,9 +183,9 @@ const rawNotes: NoteDefinition[] = [
     writtenMidi: 58,
     color: NOTE_COLORS.B,
     registerLabelNb: 'Lav Bb',
-    positionHintNb: 'Rett under midt-C sin hjelpelinje, med b',
-    mnemonicNb: 'Lav Bb henger rett under C-linja med en b. Tommel + venstre 1-2-3 + høyre pekefinger!',
-    fingering: { registerKey: false, thumb: true, lh1: true, lh2: true, lh3: true, rh1: true, rh2: false, rh3: false },
+    positionHintNb: 'Henger rett under C-linja, med b',
+    mnemonicNb: 'Lav Bb henger rett under midt-C sin hjelpelinje med en b. Superlett grep: bare ventil 1!',
+    fingering: { valves: [true, false, false], labelNb: '1' },
   },
   {
     id: 'B3',
@@ -209,8 +197,8 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.B,
     registerLabelNb: 'Lav B',
     positionHintNb: 'Henger rett under C-linja',
-    mnemonicNb: 'Lav B henger som en flaggermus rett under den første hjelpelinjen (midt-C)!',
-    fingering: { registerKey: false, thumb: true, lh1: true, lh2: true, lh3: true, rh1: false, rh2: true, rh3: false },
+    mnemonicNb: 'Lav B henger som en flaggermus rett under den første hjelpelinjen (midt-C)! Bare midterste ventil (2)!',
+    fingering: { valves: [false, true, false], labelNb: '2' },
   },
 
   // ============ FUNDAMENTALS: C4 - B4 (Worlds 1, 2, 3, 5) ============
@@ -224,8 +212,8 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.C,
     registerLabelNb: 'Midt-C',
     positionHintNb: 'På sin egen lille strek (hjelpelinje) under linjene',
-    mnemonicNb: 'C flyr på sitt eget lille kosteskaft! En egen liten strek tvers gjennom noten, rett under notelinjene.',
-    fingering: { registerKey: false, thumb: true, lh1: true, lh2: true, lh3: true, rh1: false, rh2: false, rh3: false },
+    mnemonicNb: 'C flyr på sitt eget lille kosteskaft rett under notelinjene! På kornetten er den helt åpen (0 ventiler)!',
+    fingering: { valves: [false, false, false], labelNb: '0 (Åpen!)', tipNb: 'Ingen ventiler nede' },
   },
   {
     id: 'C#4',
@@ -237,9 +225,9 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.C,
     registerLabelNb: 'C#',
     positionHintNb: 'På C-streken under linjene, med kryss',
-    mnemonicNb: 'C# er C med en tryllestav-løft (#) et halvt trinn opp!',
+    mnemonicNb: 'C# er C løftet et halvt trinn med kryss (#). På kornetten trykker du ned alle tre ventilene (1–2–3)!',
     enharmonicId: 'Db4',
-    fingering: { registerKey: false, thumb: true, lh1: true, lh2: true, lh3: true, rh1: false, rh2: false, rh3: false, extraKeysNb: 'Venstre lillefinger (C#-klaff)' },
+    fingering: { valves: [true, true, true], labelNb: '1 – 2 – 3', tipNb: 'Skyv 3. bøyle litt ut' },
   },
   {
     id: 'Db4',
@@ -251,9 +239,9 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.D,
     registerLabelNb: 'Db',
     positionHintNb: 'Rett under 1. linje, med b',
-    mnemonicNb: 'Db er tvillingtonen til C# – to forskjellige navn på akkurat samme klang og grep!',
+    mnemonicNb: 'Db er tvillingtonen til C# – nøyaktig samme klang og samme ventilgrep (1–2–3)!',
     enharmonicId: 'C#4',
-    fingering: { registerKey: false, thumb: true, lh1: true, lh2: true, lh3: true, rh1: false, rh2: false, rh3: false, extraKeysNb: 'Venstre lillefinger (C#-klaff)' },
+    fingering: { valves: [true, true, true], labelNb: '1 – 2 – 3', tipNb: 'Samme grep som C#' },
   },
   {
     id: 'D4',
@@ -265,8 +253,8 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.D,
     registerLabelNb: 'D',
     positionHintNb: 'Henger rett under den nederste linja',
-    mnemonicNb: 'D henger som en liten magisk dråpe rett under den første notelinja!',
-    fingering: { registerKey: false, thumb: true, lh1: true, lh2: true, lh3: false, rh1: false, rh2: false, rh3: false },
+    mnemonicNb: 'D henger som en liten magisk dråpe rett under den første notelinja! Spilles med ventil 1 og 3.',
+    fingering: { valves: [true, false, true], labelNb: '1 – 3' },
   },
   {
     id: 'D#4',
@@ -278,9 +266,9 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.D,
     registerLabelNb: 'D#',
     positionHintNb: 'Rett under 1. linje, med kryss',
-    mnemonicNb: 'D# er D løftet et halvt trinn opp med kryss (#) – akkurat den du spiller i «Mitt hjerte alltid vanker»!',
+    mnemonicNb: 'D# er D løftet et halvt trinn opp med kryss (#) – akkurat den du spiller i «Mitt hjerte alltid vanker»! Ventil 2 og 3.',
     enharmonicId: 'Eb4',
-    fingering: { registerKey: false, thumb: true, lh1: true, lh2: true, lh3: false, rh1: false, rh2: false, rh3: false, extraKeysNb: 'Nederste sideklaff (høyre pekefinger)' },
+    fingering: { valves: [false, true, true], labelNb: '2 – 3' },
   },
   {
     id: 'Eb4',
@@ -292,9 +280,9 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.E,
     registerLabelNb: 'Eb',
     positionHintNb: 'På 1. linje med b foran',
-    mnemonicNb: 'Eb sitter på 1. linje med en b som senker E et halvt trinn. Tvillingtonen til D#!',
+    mnemonicNb: 'Eb sitter på 1. linje med en b som senker E et halvt trinn. Tvillingtonen til D# – begge bruker ventil 2 og 3!',
     enharmonicId: 'D#4',
-    fingering: { registerKey: false, thumb: true, lh1: true, lh2: true, lh3: false, rh1: false, rh2: false, rh3: false, extraKeysNb: 'Nederste sideklaff (høyre pekefinger)' },
+    fingering: { valves: [false, true, true], labelNb: '2 – 3' },
   },
   {
     id: 'E4',
@@ -306,8 +294,8 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.E,
     registerLabelNb: 'E',
     positionHintNb: 'På den 1. linja (nederst)',
-    mnemonicNb: 'E sitter trygt helt nederst på den aller første linja – lett å kjenne igjen!',
-    fingering: { registerKey: false, thumb: true, lh1: true, lh2: false, lh3: false, rh1: false, rh2: false, rh3: false },
+    mnemonicNb: 'E sitter trygt helt nederst på den aller første linja! På kornetten spilles den med ventil 1 og 2.',
+    fingering: { valves: [true, true, false], labelNb: '1 – 2' },
   },
   {
     id: 'F4',
@@ -319,8 +307,8 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.F,
     registerLabelNb: 'F',
     positionHintNb: 'I det 1. mellomrommet (mellom linje 1 og 2)',
-    mnemonicNb: 'F gjemmer seg i det Første mellomrommet – mellom linje 1 og linje 2! På klarinetten er det bare tommelen bak!',
-    fingering: { registerKey: false, thumb: true, lh1: false, lh2: false, lh3: false, rh1: false, rh2: false, rh3: false },
+    mnemonicNb: 'F gjemmer seg i det Første mellomrommet – mellom linje 1 og 2! På kornetten er det bare ventil 1!',
+    fingering: { valves: [true, false, false], labelNb: '1' },
   },
   {
     id: 'F#4',
@@ -332,9 +320,9 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.F,
     registerLabelNb: 'F#',
     positionHintNb: 'I 1. mellomrom, med kryss (eller 1 kryss i nøkkelen)',
-    mnemonicNb: 'F# er en halv tone lysere enn F. Superlett grep på klarinett: bare venstre pekefinger, og tommelen er åpen!',
+    mnemonicNb: 'F# er en halv tone lysere enn F – superlett grep på kornett: bare midterste ventil (2)!',
     enharmonicId: 'Gb4',
-    fingering: { registerKey: false, thumb: false, lh1: true, lh2: false, lh3: false, rh1: false, rh2: false, rh3: false },
+    fingering: { valves: [false, true, false], labelNb: '2' },
   },
   {
     id: 'Gb4',
@@ -346,9 +334,9 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.G,
     registerLabelNb: 'Gb',
     positionHintNb: 'På G-linja (linje 2), med b',
-    mnemonicNb: 'Gb er G senket et halvt trinn – og er tvillingtonen til F#!',
+    mnemonicNb: 'Gb er G senket et halvt trinn – tvillingtonen til F#, så begge bruker bare ventil 2!',
     enharmonicId: 'F#4',
-    fingering: { registerKey: false, thumb: false, lh1: true, lh2: false, lh3: false, rh1: false, rh2: false, rh3: false },
+    fingering: { valves: [false, true, false], labelNb: '2' },
   },
   {
     id: 'G4',
@@ -360,8 +348,8 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.G,
     registerLabelNb: 'G',
     positionHintNb: 'På 2. linje – der G-nøkkelen krøller seg!',
-    mnemonicNb: 'G bor på linje 2 – akkurat der den store G-nøkkelen lager sin magiske krøll! Helt åpen tone på klarinetten.',
-    fingering: { registerKey: false, thumb: false, lh1: false, lh2: false, lh3: false, rh1: false, rh2: false, rh3: false, extraKeysNb: 'Ingen hull dekket (åpen G!)' },
+    mnemonicNb: 'G bor på linje 2 – akkurat der G-nøkkelen lager sin store krøll! Helt åpen tone (0 ventiler) på kornetten.',
+    fingering: { valves: [false, false, false], labelNb: '0 (Åpen!)', tipNb: 'Ingen ventiler nede' },
   },
   {
     id: 'G#4',
@@ -373,9 +361,9 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.G,
     registerLabelNb: 'G#',
     positionHintNb: 'På 2. linje, med kryss',
-    mnemonicNb: 'G# er G med kryss – bruk sideklaffen på venstre side med pekefingeren!',
+    mnemonicNb: 'G# er G med kryss – spilles med ventil 2 og 3!',
     enharmonicId: 'Ab4',
-    fingering: { registerKey: false, thumb: false, lh1: false, lh2: false, lh3: false, rh1: false, rh2: false, rh3: false, extraKeysNb: 'Venstre sideklaff (G#/Ab-klaff)' },
+    fingering: { valves: [false, true, true], labelNb: '2 – 3' },
   },
   {
     id: 'Ab4',
@@ -387,9 +375,9 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.A,
     registerLabelNb: 'Ab',
     positionHintNb: 'I 2. mellomrom, med b',
-    mnemonicNb: 'Ab er A senket et halvt trinn med b. Den er tvillingtonen til G#!',
+    mnemonicNb: 'Ab er A senket et halvt trinn med b. Tvillingtonen til G# – begge bruker ventil 2 og 3!',
     enharmonicId: 'G#4',
-    fingering: { registerKey: false, thumb: false, lh1: false, lh2: false, lh3: false, rh1: false, rh2: false, rh3: false, extraKeysNb: 'Venstre sideklaff (G#/Ab-klaff)' },
+    fingering: { valves: [false, true, true], labelNb: '2 – 3' },
   },
   {
     id: 'A4',
@@ -401,8 +389,8 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.A,
     registerLabelNb: 'A',
     positionHintNb: 'I det 2. mellomrommet (rett over G)',
-    mnemonicNb: 'A bor i andre mellomrom, rett oppå G-linja! Bruk dråpeklaffen (A-klaffen) øverst med venstre pekefinger.',
-    fingering: { registerKey: false, thumb: false, lh1: false, lh2: false, lh3: false, rh1: false, rh2: false, rh3: false, extraKeysNb: 'A-klaff (venstre pekefinger)' },
+    mnemonicNb: 'A bor i andre mellomrom, rett oppå G-linja! På kornetten spilles A med ventil 1 og 2.',
+    fingering: { valves: [true, true, false], labelNb: '1 – 2' },
   },
   {
     id: 'Bb4',
@@ -414,9 +402,9 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.B,
     registerLabelNb: 'Bb',
     positionHintNb: 'På midterste linje (linje 3), med b',
-    mnemonicNb: 'Bb bor midt på den 3. linja med en b – en supervanlig korpstone (som i «Musevisa»)! Trykk A-klaff + registerklaff bak.',
+    mnemonicNb: 'Bb bor midt på den 3. linja med en b – en supervanlig korpstone (som i «Musevisa»)! Bare ventil 1!',
     enharmonicId: 'A#4',
-    fingering: { registerKey: true, thumb: false, lh1: false, lh2: false, lh3: false, rh1: false, rh2: false, rh3: false, extraKeysNb: 'A-klaff + Registerklaff bak' },
+    fingering: { valves: [true, false, false], labelNb: '1' },
   },
   {
     id: 'B4',
@@ -428,11 +416,11 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.B,
     registerLabelNb: 'B (midt på linja)',
     positionHintNb: 'Midt i systemet – på linje 3',
-    mnemonicNb: 'B balanserer akkurat på midterste linje (linje 3)! På klarinetten er dette første tone «over kneika» med registerklaffen.',
-    fingering: { registerKey: true, thumb: true, lh1: true, lh2: true, lh3: true, rh1: true, rh2: true, rh3: true, extraKeysNb: 'Registerklaff + lillefinger (B-klaff)' },
+    mnemonicNb: 'B balanserer akkurat på den midterste linja (linje 3)! På kornetten er det bare midterste ventil (2)!',
+    fingering: { valves: [false, true, false], labelNb: '2' },
   },
 
-  // ============ CLARION / OVER KNEIKA: C5 - G5 (Worlds 4, 5, 8) ============
+  // ============ UPPER MIDDLE REGISTER: C5 - G5 (Worlds 4, 5, 8) ============
   {
     id: 'C5',
     letter: 'C',
@@ -443,8 +431,8 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.C,
     registerLabelNb: 'Høy C',
     positionHintNb: 'I 3. mellomrom (rett over midtlinja)',
-    mnemonicNb: 'Høy C bor i det 3. mellomrommet – rett over midterste linje! En av hovedtonene i «Musevisa».',
-    fingering: { registerKey: true, thumb: true, lh1: true, lh2: true, lh3: true, rh1: true, rh2: true, rh3: true, extraKeysNb: 'Registerklaff + lillefinger (C-klaff)' },
+    mnemonicNb: 'Høy C bor i det 3. mellomrommet – rett over midterste linje! Helt åpen (0 ventiler), bare med litt raskere luft!',
+    fingering: { valves: [false, false, false], labelNb: '0 (Åpen!)', tipNb: 'Rask og stødig luftstrøm' },
   },
   {
     id: 'C#5',
@@ -456,9 +444,9 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.C,
     registerLabelNb: 'Høy C#',
     positionHintNb: 'I 3. mellomrom, med kryss',
-    mnemonicNb: 'Høy C# er høy C løftet et halvt trinn opp med kryss (#) – akkurat som i «Mitt hjerte alltid vanker»!',
+    mnemonicNb: 'Høy C# er høy C løftet et halvt trinn med kryss (#) – akkurat som i «Mitt hjerte alltid vanker»! Ventil 1 og 2.',
     enharmonicId: 'Db5',
-    fingering: { registerKey: true, thumb: true, lh1: true, lh2: true, lh3: true, rh1: true, rh2: true, rh3: true, extraKeysNb: 'Registerklaff + lillefinger (C#-klaff)' },
+    fingering: { valves: [true, true, false], labelNb: '1 – 2' },
   },
   {
     id: 'Db5',
@@ -470,9 +458,9 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.D,
     registerLabelNb: 'Høy Db',
     positionHintNb: 'På 4. linje, med b',
-    mnemonicNb: 'Høy Db er tvillingtonen til høy C#!',
+    mnemonicNb: 'Høy Db er tvillingtonen til høy C# – begge bruker ventil 1 og 2!',
     enharmonicId: 'C#5',
-    fingering: { registerKey: true, thumb: true, lh1: true, lh2: true, lh3: true, rh1: true, rh2: true, rh3: true, extraKeysNb: 'Registerklaff + lillefinger (C#-klaff)' },
+    fingering: { valves: [true, true, false], labelNb: '1 – 2' },
   },
   {
     id: 'D5',
@@ -484,8 +472,8 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.D,
     registerLabelNb: 'Høy D',
     positionHintNb: 'På 4. linje (nest øverste linje)',
-    mnemonicNb: 'Høy D står stolt på den 4. linja – den nest øverste! Du bruker den både i «Musevisa» og «Mitt hjerte alltid vanker».',
-    fingering: { registerKey: true, thumb: true, lh1: true, lh2: true, lh3: true, rh1: true, rh2: true, rh3: true },
+    mnemonicNb: 'Høy D står stolt på den 4. linja! Du spiller den både i «Musevisa» og «Mitt hjerte alltid vanker» – bare ventil 1!',
+    fingering: { valves: [true, false, false], labelNb: '1' },
   },
   {
     id: 'D#5',
@@ -497,9 +485,9 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.D,
     registerLabelNb: 'Høy D#',
     positionHintNb: 'På 4. linje, med kryss',
-    mnemonicNb: 'Høy D# er høy D med kryss – samme grep og klang som høy Eb!',
+    mnemonicNb: 'Høy D# er høy D med kryss – samme grep (ventil 2) og klang som høy Eb!',
     enharmonicId: 'Eb5',
-    fingering: { registerKey: true, thumb: true, lh1: true, lh2: true, lh3: true, rh1: true, rh2: true, rh3: true, extraKeysNb: 'Høyre lillefinger (Eb/D#-klaff)' },
+    fingering: { valves: [false, true, false], labelNb: '2' },
   },
   {
     id: 'Eb5',
@@ -511,9 +499,9 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.E,
     registerLabelNb: 'Høy Eb',
     positionHintNb: 'I øverste mellomrom (4. mellomrom), med b',
-    mnemonicNb: 'Høy Eb bor i det øverste mellomrommet med en b – viktig i Bb-dur og Eb-dur!',
+    mnemonicNb: 'Høy Eb bor i det øverste mellomrommet med en b – viktig i Bb-dur og Eb-dur! Bare ventil 2!',
     enharmonicId: 'D#5',
-    fingering: { registerKey: true, thumb: true, lh1: true, lh2: true, lh3: true, rh1: true, rh2: true, rh3: true, extraKeysNb: 'Høyre lillefinger (Eb-klaff)' },
+    fingering: { valves: [false, true, false], labelNb: '2' },
   },
   {
     id: 'E5',
@@ -525,8 +513,8 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.E,
     registerLabelNb: 'Høy E',
     positionHintNb: 'I det øverste mellomrommet (4. mellomrom)',
-    mnemonicNb: 'Høy E sitter i det aller øverste mellomrommet – rett under topplinja!',
-    fingering: { registerKey: true, thumb: true, lh1: true, lh2: true, lh3: true, rh1: true, rh2: true, rh3: false },
+    mnemonicNb: 'Høy E sitter i det aller øverste mellomrommet – helt åpen tone (0 ventiler) på kornetten!',
+    fingering: { valves: [false, false, false], labelNb: '0 (Åpen!)', tipNb: 'Lys og åpen naturtone!' },
   },
   {
     id: 'F5',
@@ -538,8 +526,8 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.F,
     registerLabelNb: 'Høy F',
     positionHintNb: 'Helt øverst på den 5. linja',
-    mnemonicNb: 'Høy F står helt på toppen av den 5. og øverste linja i tårnet!',
-    fingering: { registerKey: true, thumb: true, lh1: true, lh2: true, lh3: true, rh1: true, rh2: false, rh3: false },
+    mnemonicNb: 'Høy F står helt på toppen av den 5. og øverste linja! Bare ventil 1!',
+    fingering: { valves: [true, false, false], labelNb: '1' },
   },
   {
     id: 'F#5',
@@ -551,9 +539,9 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.F,
     registerLabelNb: 'Høy F#',
     positionHintNb: 'På øverste linje, med kryss',
-    mnemonicNb: 'Høy F# bor på øverste linje med kryss – akkurat der krysset i G-dur står!',
+    mnemonicNb: 'Høy F# bor på øverste linje med kryss – akkurat der krysset i G-dur står! Bare ventil 2!',
     enharmonicId: 'Gb5',
-    fingering: { registerKey: true, thumb: true, lh1: true, lh2: true, lh3: true, rh1: false, rh2: true, rh3: false },
+    fingering: { valves: [false, true, false], labelNb: '2' },
   },
   {
     id: 'Gb5',
@@ -565,9 +553,9 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.G,
     registerLabelNb: 'Høy Gb',
     positionHintNb: 'Rett oppå topplinja, med b',
-    mnemonicNb: 'Høy Gb er tvillingtonen til høy F#!',
+    mnemonicNb: 'Høy Gb er tvillingtonen til høy F# – begge bruker bare ventil 2!',
     enharmonicId: 'F#5',
-    fingering: { registerKey: true, thumb: true, lh1: true, lh2: true, lh3: true, rh1: false, rh2: true, rh3: false },
+    fingering: { valves: [false, true, false], labelNb: '2' },
   },
   {
     id: 'G5',
@@ -579,8 +567,8 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.G,
     registerLabelNb: 'Høy G',
     positionHintNb: 'Hviler rett oppå den øverste linja',
-    mnemonicNb: 'Høy G sitter som en ugle helt oppå taket av den øverste notelinja! Samme fingre som midt-C, pluss registerklaffen.',
-    fingering: { registerKey: true, thumb: true, lh1: true, lh2: true, lh3: true, rh1: false, rh2: false, rh3: false },
+    mnemonicNb: 'Høy G sitter som en ugle helt oppå taket av den øverste notelinja! Nok en åpen naturtone (0 ventiler)!',
+    fingering: { valves: [false, false, false], labelNb: '0 (Åpen!)', tipNb: 'Støtt godt med magen!' },
   },
   {
     id: 'G#5',
@@ -592,9 +580,9 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.G,
     registerLabelNb: 'Høy G#',
     positionHintNb: 'Oppå topplinja, med kryss',
-    mnemonicNb: 'Høy G# er høy G med kryss – samme fingre som høy G pluss venstre lillefinger!',
+    mnemonicNb: 'Høy G# er høy G med kryss – spilles med ventil 2 og 3!',
     enharmonicId: 'Ab5',
-    fingering: { registerKey: true, thumb: true, lh1: true, lh2: true, lh3: true, rh1: false, rh2: false, rh3: false, extraKeysNb: 'Venstre lillefinger (G#/C#-klaff)' },
+    fingering: { valves: [false, true, true], labelNb: '2 – 3' },
   },
   {
     id: 'Ab5',
@@ -606,12 +594,12 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.A,
     registerLabelNb: 'Høy Ab',
     positionHintNb: 'På 1. hjelpelinje over, med b',
-    mnemonicNb: 'Høy Ab sitter på første hjelpelinje over notelinjene med b – tvillingtonen til høy G#!',
+    mnemonicNb: 'Høy Ab sitter på første hjelpelinje over notelinjene med b – tvillingtonen til høy G# (ventil 2–3)!',
     enharmonicId: 'G#5',
-    fingering: { registerKey: true, thumb: true, lh1: true, lh2: true, lh3: true, rh1: false, rh2: false, rh3: false, extraKeysNb: 'Venstre lillefinger (G#/C#-klaff)' },
+    fingering: { valves: [false, true, true], labelNb: '2 – 3' },
   },
 
-  // ============ HIGH CLARION: A5 - C6 (World 7) ============
+  // ============ HIGH CORNET REGISTER: A5 - C6 (World 7) ============
   {
     id: 'A5',
     letter: 'A',
@@ -622,8 +610,8 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.A,
     registerLabelNb: 'Stjerne-A',
     positionHintNb: 'På den 1. hjelpelinjen over systemet',
-    mnemonicNb: 'Høy A flyr på den første hjelpelinjen over notelinjene – ett trinn opp i stjerneobservatoriet!',
-    fingering: { registerKey: true, thumb: true, lh1: true, lh2: true, lh3: false, rh1: false, rh2: false, rh3: false },
+    mnemonicNb: 'Høy A flyr på den første hjelpelinjen over notelinjene! På kornett spilles den med ventil 1 og 2.',
+    fingering: { valves: [true, true, false], labelNb: '1 – 2' },
   },
   {
     id: 'Bb5',
@@ -635,8 +623,8 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.B,
     registerLabelNb: 'Stjerne-Bb',
     positionHintNb: 'Hviler oppå 1. hjelpelinje over, med b',
-    mnemonicNb: 'Høy Bb sitter oppå den første hjelpelinjen med en b foran.',
-    fingering: { registerKey: true, thumb: true, lh1: true, lh2: true, lh3: false, rh1: false, rh2: false, rh3: false, extraKeysNb: 'Nederste sideklaff (høyre pekefinger)' },
+    mnemonicNb: 'Høy Bb sitter oppå den første hjelpelinjen med en b foran – bare ventil 1!',
+    fingering: { valves: [true, false, false], labelNb: '1' },
   },
   {
     id: 'B5',
@@ -648,8 +636,8 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.B,
     registerLabelNb: 'Stjerne-B',
     positionHintNb: 'Hviler rett oppå 1. hjelpelinje over',
-    mnemonicNb: 'Høy B balanserer oppå den første hjelpelinjen over notelinjene – bare register, tommel og venstre pekefinger!',
-    fingering: { registerKey: true, thumb: true, lh1: true, lh2: false, lh3: false, rh1: false, rh2: false, rh3: false },
+    mnemonicNb: 'Høy B balanserer oppå den første hjelpelinjen over notelinjene – bare midterste ventil (2)!',
+    fingering: { valves: [false, true, false], labelNb: '2' },
   },
   {
     id: 'C6',
@@ -661,11 +649,11 @@ const rawNotes: NoteDefinition[] = [
     color: NOTE_COLORS.C,
     registerLabelNb: 'Topp-C',
     positionHintNb: 'På den 2. hjelpelinjen over systemet',
-    mnemonicNb: 'Topp-C står høyt oppe på to hjelpelinjer! Lett grep: bare registerklaff og tommel bak!',
-    fingering: { registerKey: true, thumb: true, lh1: false, lh2: false, lh3: false, rh1: false, rh2: false, rh3: false },
+    mnemonicNb: 'Topp-C står høyt oppe på to hjelpelinjer! Den strålende åpne topp-naturtonen på kornett (0 ventiler)!',
+    fingering: { valves: [false, false, false], labelNb: '0 (Åpen!)', tipNb: 'Strålende 1.-kornett-tone!' },
   },
 
-  // ============ ALTISSIMO: C#6 - E6 (World 9) ============
+  // ============ SOLO / HOVEDKORPS TOP REGISTER: C#6 - D6 (World 9) ============
   {
     id: 'C#6',
     letter: 'C',
@@ -674,11 +662,11 @@ const rawNotes: NoteDefinition[] = [
     staffStep: 12,
     writtenMidi: 85,
     color: NOTE_COLORS.C,
-    registerLabelNb: 'Altissimo C#',
+    registerLabelNb: 'Solist-C#',
     positionHintNb: 'På 2. hjelpelinje over, med kryss',
-    mnemonicNb: 'Altissimo C# er begynnelsen på det aller høyeste tårn-registeret på klarinetten! To hjelpelinjer + kryss.',
+    mnemonicNb: 'Solist-C# er en skikkelig hovedkorps-tone på to hjelpelinjer med kryss! Spilles med ventil 1 og 2.',
     enharmonicId: 'Db6',
-    fingering: { registerKey: true, thumb: true, lh1: false, lh2: true, lh3: true, rh1: true, rh2: true, rh3: false, extraKeysNb: 'Åpen venstre pekefinger + høyre Eb-klaff' },
+    fingering: { valves: [true, true, false], labelNb: '1 – 2', tipNb: 'Ekte solist-register!' },
   },
   {
     id: 'D6',
@@ -688,36 +676,10 @@ const rawNotes: NoteDefinition[] = [
     staffStep: 13,
     writtenMidi: 86,
     color: NOTE_COLORS.D,
-    registerLabelNb: 'Altissimo D',
+    registerLabelNb: 'Solist-D',
     positionHintNb: 'Hviler rett oppå 2. hjelpelinje over',
-    mnemonicNb: 'Altissimo D sitter oppå to hjelpelinjer – du er nå på hovedkorps-nivå!',
-    fingering: { registerKey: true, thumb: true, lh1: false, lh2: true, lh3: true, rh1: false, rh2: false, rh3: false, extraKeysNb: 'Åpen venstre pekefinger + høyre Eb-klaff' },
-  },
-  {
-    id: 'Eb6',
-    letter: 'E',
-    accidental: 'b',
-    octave: 6,
-    staffStep: 14,
-    writtenMidi: 87,
-    color: NOTE_COLORS.E,
-    registerLabelNb: 'Altissimo Eb',
-    positionHintNb: 'På 3. hjelpelinje over, med b',
-    mnemonicNb: 'Altissimo Eb sitter på tre hjelpelinjer med b – en ekte mestertone!',
-    fingering: { registerKey: true, thumb: true, lh1: false, lh2: true, lh3: true, rh1: false, rh2: false, rh3: false, extraKeysNb: 'Venstre C#-klaff + høyre Eb-klaff' },
-  },
-  {
-    id: 'E6',
-    letter: 'E',
-    accidental: '',
-    octave: 6,
-    staffStep: 14,
-    writtenMidi: 88,
-    color: NOTE_COLORS.E,
-    registerLabelNb: 'Altissimo E',
-    positionHintNb: 'Helt oppe på den 3. hjelpelinjen over!',
-    mnemonicNb: 'Altissimo E troner på tre hjelpelinjer helt i himmeltårnet – nå kan du lese noter som en ekte 1.-klarinettist!',
-    fingering: { registerKey: true, thumb: true, lh1: false, lh2: true, lh3: false, rh1: false, rh2: false, rh3: false, extraKeysNb: 'Register + tommel + venstre langfinger + Eb-klaff' },
+    mnemonicNb: 'Solist-D sitter oppå to hjelpelinjer – nå leser du noter som en ekte solokornettist i hovedkorpset! Bare ventil 1!',
+    fingering: { valves: [true, false, false], labelNb: '1', tipNb: 'Ekte solokornett-høyde!' },
   },
 ];
 
@@ -730,14 +692,15 @@ export const ALL_NOTES: NoteDefinition[] = rawNotes;
 export function getNoteById(id: string): NoteDefinition {
   const found = NOTES_BY_ID[id];
   if (!found) {
-    throw new Error(`Unknown note ID: ${id}`);
+    // Graceful fallback if an old cached stat references a removed note
+    return NOTES_BY_ID.C4;
   }
   return found;
 }
 
 /**
  * Format a pitch class (letter + accidental) for display according to user's chosen notation system.
- * International: B = "B", Bb = "Bb"
+ * International: B = "B", Bb = "B♭"
  * Norwegian:     B = "H", Bb = "B"
  */
 export function formatPitchClass(
@@ -781,21 +744,18 @@ export function getDisplayedAccidental(
   if (note.accidental === 'b') {
     return keyIsFlat ? '' : 'b';
   }
-  // Natural note: if key signature alters this letter, we MUST display ♮!
   if (keyIsSharp || keyIsFlat || forceNatural) {
     return 'n';
   }
   return '';
 }
 
-/** Map a staffStep + key signature to the natural/key-altered note ID */
 const LETTERS_CYCLE: NoteDefinition['letter'][] = ['E', 'F', 'G', 'A', 'B', 'C', 'D'];
 
 export function staffStepToLetterAndOctave(staffStep: number): {
   letter: NoteDefinition['letter'];
   octave: number;
 } {
-  // E4 is step 0 -> diatonic index from C0: C4=28, D4=29, E4=30
   const diatonicIndex = 30 + staffStep;
   const octave = Math.floor(diatonicIndex / 7);
   const cBasedIdx = ((diatonicIndex % 7) + 7) % 7;

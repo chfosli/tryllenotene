@@ -1,5 +1,5 @@
 export type NotationSystem = 'international' | 'norwegian';
-export type SoundTransposition = 'bb_clarinet' | 'concert_c';
+export type SoundTransposition = 'bb_cornet' | 'concert_c';
 export type OwlHouse = 'crimson' | 'sapphire' | 'emerald' | 'amber';
 export type Accidental = '' | '#' | 'b' | 'n'; // 'n' = natural (♮) shown explicitly
 
@@ -18,16 +18,13 @@ export interface KeySignatureDef {
   explanationNb: string;
 }
 
-export interface ClarinetFingeringDef {
-  registerKey: boolean;
-  thumb: boolean;
-  lh1: boolean;
-  lh2: boolean;
-  lh3: boolean;
-  rh1: boolean;
-  rh2: boolean;
-  rh3: boolean;
-  extraKeysNb?: string;
+export interface CornetFingeringDef {
+  /** Which of the 3 cornet valves (1, 2, 3) are pressed down */
+  valves: [boolean, boolean, boolean];
+  /** Short readable label like "0 (Åpen)", "1 – 2", "1 – 3" */
+  labelNb: string;
+  /** Optional extra playing tip (e.g. "Bruk rask luft!" or "3. bøyle litt ut") */
+  tipNb?: string;
 }
 
 export interface NoteDefinition {
@@ -41,7 +38,7 @@ export interface NoteDefinition {
   octave: number;
   /** Diatonic position on treble staff where E4 (line 1) = 0 */
   staffStep: number;
-  /** Written MIDI note number (C4 = 60). Bb clarinet sounds 2 semitones lower. */
+  /** Written MIDI note number (C4 = 60). Bb cornet sounds 2 semitones lower. */
   writtenMidi: number;
   /** Gentle color used for beginner color-coding */
   color: string;
@@ -53,8 +50,8 @@ export interface NoteDefinition {
   positionHintNb: string;
   /** Optional enharmonic partner ID (e.g. F#4 <-> Gb4) */
   enharmonicId?: string;
-  /** Boehm Bb-clarinet fingering */
-  fingering: ClarinetFingeringDef;
+  /** 3-valve Bb-cornet fingering */
+  fingering: CornetFingeringDef;
 }
 
 export type LevelMode = 'identify' | 'place' | 'melody';
@@ -116,7 +113,7 @@ export interface EquippedItems {
   hat: string | null;
   scarf: string | null;
   accessory: string | null;
-  clarinet: string | null;
+  instrument: string | null;
 }
 
 export interface PlayerProfile {
@@ -166,7 +163,7 @@ export interface GameState {
 
 export interface WardrobeItemDef {
   id: string;
-  slot: 'hat' | 'scarf' | 'accessory' | 'clarinet';
+  slot: 'hat' | 'scarf' | 'accessory' | 'instrument';
   nameNb: string;
   descriptionNb: string;
   cost: number;
@@ -181,7 +178,7 @@ export interface StickerDef {
 }
 
 export interface CustomPracticeConfig {
-  registerIds: ('low' | 'mid' | 'high' | 'altissimo')[];
+  registerIds: ('low' | 'mid' | 'high' | 'top')[];
   keySignature: KeySignatureId;
   includeAccidentals: boolean;
   mode: 'identify' | 'place';

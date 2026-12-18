@@ -148,18 +148,18 @@ export const ParentCornerView: React.FC<ParentCornerViewProps> = ({
           <div className="rounded-2xl border border-slate-700/80 bg-slate-900/70 p-4">
             <h3 className="text-sm font-extrabold text-amber-200">Lydstemming</h3>
             <p className="mt-0.5 text-xs text-slate-400">
-              Bb-klarinett klinger én hel tone dypere enn skrevet, akkurat som instrumentet hennes.
+              Bb-kornett klinger én hel tone dypere enn skrevet, akkurat som instrumentet hennes.
             </p>
             <div className="mt-3 grid grid-cols-2 gap-2">
               <button
-                onClick={() => onUpdateSettings({ soundTransposition: 'bb_clarinet' })}
+                onClick={() => onUpdateSettings({ soundTransposition: 'bb_cornet' })}
                 className={`magic-btn rounded-xl border-2 py-2.5 text-sm font-extrabold ${
-                  player.soundTransposition === 'bb_clarinet'
+                  player.soundTransposition === 'bb_cornet'
                     ? 'border-amber-300 bg-amber-400/20 text-amber-100'
                     : 'border-slate-700 bg-slate-950/60 text-slate-300'
                 }`}
               >
-                Bb-klarinett
+                Bb-kornett
               </button>
               <button
                 onClick={() => onUpdateSettings({ soundTransposition: 'concert_c' })}
@@ -178,8 +178,8 @@ export const ParentCornerView: React.FC<ParentCornerViewProps> = ({
           <div className="rounded-2xl border border-slate-700/80 bg-slate-900/70 p-4 flex flex-col gap-3">
             <label className="flex cursor-pointer items-center justify-between gap-3">
               <div>
-                <div className="text-sm font-extrabold text-amber-200">Vis klarinett-greptabell</div>
-                <div className="text-xs text-slate-400">Viser grep i læringskort og som hint</div>
+                <div className="text-sm font-extrabold text-amber-200">Vis kornett-greptabell</div>
+                <div className="text-xs text-slate-400">Viser ventilgrep (1–2–3) i læringskort og som hint</div>
               </div>
               <input
                 type="checkbox"
@@ -211,7 +211,7 @@ export const ParentCornerView: React.FC<ParentCornerViewProps> = ({
               </h3>
             </div>
             <p className="mt-0.5 text-xs text-slate-400">
-              Praktisk hvis hun vil hoppe rett til f.eks. Verden 4 (over kneika) eller Verden 5 (fortegn).
+              Praktisk hvis hun vil hoppe rett til f.eks. Verden 4 (høy C–G) eller Verden 5 (fortegn).
             </p>
             <div className="mt-3 flex flex-wrap gap-1.5">
               {WORLDS.map((w) => (

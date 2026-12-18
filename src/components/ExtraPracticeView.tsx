@@ -10,10 +10,10 @@ interface ExtraPracticeViewProps {
 }
 
 const REGISTERS = [
-  { id: 'low' as const, labelNb: 'Kjelleren (Lav E–B)', minMidi: 52, maxMidi: 59 },
+  { id: 'low' as const, labelNb: 'Kjelleren (Lav F#–B)', minMidi: 54, maxMidi: 59 },
   { id: 'mid' as const, labelNb: 'Grunntonene (Midt-C–B)', minMidi: 60, maxMidi: 71 },
-  { id: 'high' as const, labelNb: 'Over kneika (Høy C–G)', minMidi: 72, maxMidi: 79 },
-  { id: 'altissimo' as const, labelNb: 'Stjerner & Altissimo (A2–E3)', minMidi: 80, maxMidi: 88 },
+  { id: 'high' as const, labelNb: 'Opp i høyden (Høy C–G)', minMidi: 72, maxMidi: 79 },
+  { id: 'top' as const, labelNb: 'Stjerner & Solist (A2–D3)', minMidi: 80, maxMidi: 86 },
 ];
 
 export const ExtraPracticeView: React.FC<ExtraPracticeViewProps> = ({
@@ -95,7 +95,7 @@ export const ExtraPracticeView: React.FC<ExtraPracticeViewProps> = ({
     onStartCustomLevel(lvl, true);
   };
 
-  const toggleRegister = (id: 'low' | 'mid' | 'high' | 'altissimo') => {
+  const toggleRegister = (id: 'low' | 'mid' | 'high' | 'top') => {
     setConfig((prev) => {
       const exists = prev.registerIds.includes(id);
       if (exists && prev.registerIds.length === 1) return prev; // Keep at least 1

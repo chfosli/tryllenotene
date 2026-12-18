@@ -35,26 +35,33 @@ export const OwlMascot: React.FC<OwlMascotProps> = ({
   const scarf = SCARF_COLORS[scarfKey] ?? SCARF_COLORS.scarf_crimson;
   const hat = equipped?.hat ?? null;
   const accessory = equipped?.accessory ?? null;
-  const clarinet = equipped?.clarinet ?? 'clarinet_classic';
+  const instrument = equipped?.instrument ?? 'cornet_classic';
 
   const sizeClass =
     size === 'sm' ? 'h-20 w-20' : size === 'lg' ? 'h-44 w-44' : 'h-28 w-28';
 
-  const clarinetBodyColor =
-    clarinet === 'clarinet_gold'
-      ? '#eab308'
-      : clarinet === 'clarinet_starlight'
+  const cornetMain =
+    instrument === 'cornet_silver'
+      ? '#e2e8f0'
+      : instrument === 'cornet_starlight'
         ? '#38bdf8'
-        : clarinet === 'clarinet_elder'
-          ? '#78350f'
-          : '#1e293b';
+        : instrument === 'cornet_royal'
+          ? '#facc15'
+          : '#eab308';
 
-  const clarinetKeyColor =
-    clarinet === 'clarinet_gold'
-      ? '#fef08a'
-      : clarinet === 'clarinet_starlight'
+  const cornetStroke =
+    instrument === 'cornet_silver'
+      ? '#64748b'
+      : instrument === 'cornet_starlight'
+        ? '#0369a1'
+        : '#92400e';
+
+  const valveCapColor =
+    instrument === 'cornet_royal'
+      ? '#ef4444'
+      : instrument === 'cornet_starlight'
         ? '#f0f9ff'
-        : '#e2e8f0';
+        : '#fef9c3';
 
   return (
     <div className={`relative inline-flex items-center justify-center ${sizeClass} ${className}`}>
@@ -143,7 +150,7 @@ export const OwlMascot: React.FC<OwlMascotProps> = ({
         {/* Beak */}
         <polygon points="80,82 72,93 88,93" fill="#f59e0b" stroke="#b45309" strokeWidth="1.2" />
 
-        {/* Accessories: Round Wizard Glasses or Star Glasses */}
+        {/* Accessories */}
         {accessory === 'acc_glasses' && (
           <g stroke="#1e293b" strokeWidth="2.6" fill="none">
             <circle cx="64" cy="76" r="15.5" />
@@ -168,16 +175,38 @@ export const OwlMascot: React.FC<OwlMascotProps> = ({
           </g>
         )}
 
-        {/* Held Clarinet */}
-        <g transform="translate(96, 89) rotate(26)">
-          <rect x="0" y="0" width="9" height="46" rx="3" fill={clarinetBodyColor} stroke="#0f172a" strokeWidth="1.2" />
-          <polygon points="-2,46 11,46 14,54 -5,54" fill={clarinetBodyColor} stroke="#0f172a" strokeWidth="1.2" />
-          <circle cx="4.5" cy="14" r="1.6" fill={clarinetKeyColor} />
-          <circle cx="4.5" cy="22" r="1.6" fill={clarinetKeyColor} />
-          <circle cx="4.5" cy="30" r="1.6" fill={clarinetKeyColor} />
-          <circle cx="4.5" cy="38" r="1.6" fill={clarinetKeyColor} />
-          {clarinet === 'clarinet_starlight' && (
-            <text x="9" y="10" fontSize="11" fill="#7dd3fc">✦</text>
+        {/* Held Brass/Silver/Magic Cornet */}
+        <g transform="translate(88, 98) rotate(-14)">
+          {/* Mouthpiece */}
+          <polygon points="0,12 6,13.5 6,16.5 0,18" fill="#e2e8f0" stroke="#475569" strokeWidth="0.9" />
+          {/* Compact cornet loop */}
+          <rect x="6" y="13" width="38" height="4.5" rx="2" fill={cornetMain} stroke={cornetStroke} strokeWidth="1.1" />
+          <path
+            d="M 12 17.5 Q 10 25 18 25 L 36 25 Q 42 25 42 18"
+            fill="none"
+            stroke={cornetMain}
+            strokeWidth="3.5"
+            strokeLinecap="round"
+          />
+          {/* 3 mini valves */}
+          <rect x="19" y="9" width="3.5" height="12" rx="1" fill={cornetMain} stroke={cornetStroke} strokeWidth="0.9" />
+          <rect x="24.5" y="9" width="3.5" height="12" rx="1" fill={cornetMain} stroke={cornetStroke} strokeWidth="0.9" />
+          <rect x="30" y="9" width="3.5" height="12" rx="1" fill={cornetMain} stroke={cornetStroke} strokeWidth="0.9" />
+          <circle cx="20.75" cy="8.2" r="1.7" fill={valveCapColor} />
+          <circle cx="26.25" cy="8.2" r="1.7" fill={valveCapColor} />
+          <circle cx="31.75" cy="8.2" r="1.7" fill={valveCapColor} />
+          {/* Flared cornet bell */}
+          <path
+            d="M 41 13 Q 50 11 56 3 L 56 27 Q 50 19 41 17.5 Z"
+            fill={cornetMain}
+            stroke={cornetStroke}
+            strokeWidth="1.2"
+          />
+          {instrument === 'cornet_starlight' && (
+            <text x="48" y="4" fontSize="11" fill="#7dd3fc">✦</text>
+          )}
+          {instrument === 'cornet_royal' && (
+            <text x="48" y="4" fontSize="11" fill="#facc15">★</text>
           )}
         </g>
 

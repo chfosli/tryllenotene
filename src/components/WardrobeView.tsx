@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Check, Coins, Lock, Sparkles } from 'lucide-react';
-import { playSparkleSuccess, unlockAudio } from '../audio/clarinetAudio';
+import { playSparkleSuccess, unlockAudio } from '../audio/cornetAudio';
 import { STICKERS, WARDROBE_ITEMS } from '../data/rewards';
 import type { EquippedItems, GameState, WardrobeItemDef } from '../types/game';
 import { OwlMascot } from './OwlMascot';
@@ -15,7 +15,7 @@ const SLOTS: { id: WardrobeItemDef['slot']; labelNb: string; emoji: string }[] =
   { id: 'hat', labelNb: 'Hatter', emoji: '🧙' },
   { id: 'scarf', labelNb: 'Skjerf', emoji: '🧣' },
   { id: 'accessory', labelNb: 'Tilbehør', emoji: '👓' },
-  { id: 'clarinet', labelNb: 'Klarinetter', emoji: '🎶' },
+  { id: 'instrument', labelNb: 'Kornetter', emoji: '🎺' },
 ];
 
 export const WardrobeView: React.FC<WardrobeViewProps> = ({

@@ -1,9 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import { Volume2, Sparkles, ArrowRight, CheckCircle2 } from 'lucide-react';
-import { playClarinetNote, playGentleNudge, playSparkleSuccess, unlockAudio } from '../audio/clarinetAudio';
+import { playCornetNote, playGentleNudge, playSparkleSuccess, unlockAudio } from '../audio/cornetAudio';
 import { formatNoteName, getNoteById, getPitchClassKey } from '../data/notes';
 import type { LessonSlide, LevelDef, PlayerProfile } from '../types/game';
-import { ClarinetFingering } from './ClarinetFingering';
+import { CornetFingering } from './CornetFingering';
 import { MusicStaff } from './MusicStaff';
 import { OwlMascot } from './OwlMascot';
 
@@ -88,7 +88,7 @@ export const LessonParchment: React.FC<LessonParchmentProps> = ({
   const handlePlaySound = (noteId?: string) => {
     unlockAudio();
     if (noteId) {
-      playClarinetNote(noteId, player.soundTransposition, 0.85);
+      playCornetNote(noteId, player.soundTransposition, 0.85);
     }
   };
 
@@ -111,7 +111,7 @@ export const LessonParchment: React.FC<LessonParchmentProps> = ({
     const targetKey = getPitchClassKey(currentWarmupNote.letter, currentWarmupNote.accidental);
     if (choiceKey === targetKey) {
       setWarmupFeedback('correct');
-      playClarinetNote(currentWarmupNote.id, player.soundTransposition, 0.65);
+      playCornetNote(currentWarmupNote.id, player.soundTransposition, 0.65);
       playSparkleSuccess();
       setTimeout(() => {
         if (warmupIdx < warmupTargets.length - 1) {
@@ -178,7 +178,7 @@ export const LessonParchment: React.FC<LessonParchmentProps> = ({
             </div>
           </div>
 
-          {/* Visual Staff + Optional Clarinet Fingering */}
+          {/* Visual Staff + Optional Cornet Valve Fingering */}
           <div className="mt-5 flex flex-col items-center gap-4 md:flex-row">
             <div className="w-full flex-1">
               <MusicStaff
@@ -198,7 +198,7 @@ export const LessonParchment: React.FC<LessonParchmentProps> = ({
 
             {player.showFingering && (currentSlide.noteId ?? currentSlide.exampleNoteIds?.[0]) && (
               <div className="shrink-0">
-                <ClarinetFingering
+                <CornetFingering
                   noteId={(currentSlide.noteId ?? currentSlide.exampleNoteIds?.[0])!}
                 />
               </div>
@@ -213,7 +213,7 @@ export const LessonParchment: React.FC<LessonParchmentProps> = ({
                 className="magic-btn flex items-center gap-2.5 rounded-2xl border-2 border-sky-400/50 bg-sky-500/20 px-5 py-3.5 text-base font-bold text-sky-100 hover:bg-sky-500/30"
               >
                 <Volume2 className="h-5 w-5 text-sky-300" />
-                Hør klarinett-tonen!
+                Hør kornett-tonen!
               </button>
             ) : (
               <div />

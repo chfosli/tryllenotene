@@ -23,11 +23,29 @@ export function saveLocalGameState(state: GameState): void {
   }
 }
 
+export function normalizeGameState(state: GameState): GameState {
+  const rawEq = state.player.equippedItems as unknown as Record<string, string | null>;
+  const rawTransp = state.player.soundTransposition as string;
+  return {
+    ...state,
+    player: {
+      ...state.player,
+      soundTransposition: rawTransp === 'concert_c' ? 'concert_c' : 'bb_cornet',
+      equippedItems: {
+        hat: rawEq.hat ?? null,
+        scarf: rawEq.scarf ?? `scarf_${state.player.owlHouse}`,
+        accessory: rawEq.accessory ?? null,
+        instrument: rawEq.instrument ?? 'cornet_classic',
+      },
+    },
+  };
+}
+
 export function loadLocalGameState(): GameState | null {
   try {
     const raw = localStorage.getItem(LOCAL_STATE_KEY);
     if (!raw) return null;
-    return JSON.parse(raw) as GameState;
+    return normalizeGameState(JSON.parse(raw) as GameState);
   } catch {
     return null;
   }
@@ -69,7 +87,7 @@ export async function registerPlayerRemote(params: {
   if (error) {
     throw new Error(error.message);
   }
-  return data as GameState;
+  return normalizeGameState(data as GameState);
 }
 
 export async function loginPlayerRemote(params: {
@@ -87,7 +105,7 @@ export async function loginPlayerRemote(params: {
   if (error) {
     throw new Error(error.message);
   }
-  return data as GameState;
+  return normalizeGameState(data as GameState);
 }
 
 export async function fetchPlayerStateRemote(sessionToken: string): Promise<GameState | null> {
@@ -98,7 +116,7 @@ export async function fetchPlayerStateRemote(sessionToken: string): Promise<Game
   if (error) {
     throw new Error(error.message);
   }
-  return (data as GameState | null) ?? null;
+  return data ? normalizeGameState(data as GameState) : null;
 }
 
 export interface SyncPayload {
@@ -131,5 +149,5 @@ export async function syncPlayerProgressRemote(
   if (error) {
     throw new Error(error.message);
   }
-  return data as GameState;
+  return normalizeGameState(data as GameState);
 }

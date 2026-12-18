@@ -39,11 +39,11 @@ export const WARDROBE_ITEMS: WardrobeItemDef[] = [
   { id: 'acc_cape', slot: 'accessory', nameNb: 'Magisk stjernekappe', descriptionNb: 'Lilla konsertkappe med gullkant', cost: 90, emoji: '🦸' },
   { id: 'acc_snitch', slot: 'accessory', nameNb: 'Flyvende gullvinge', descriptionNb: 'En liten gullkule som svever ved uglen!', cost: 140, emoji: '✨' },
 
-  // Clarinets
-  { id: 'clarinet_classic', slot: 'clarinet', nameNb: 'Klassisk ibenholt-klarinett', descriptionNb: 'Trofast korpsklarinett med sølvklaffer', cost: 0, emoji: '🎶' },
-  { id: 'clarinet_gold', slot: 'clarinet', nameNb: 'Gullklarinett', descriptionNb: 'Skinner som stjernene i Storsalen', cost: 80, emoji: '🌟' },
-  { id: 'clarinet_starlight', slot: 'clarinet', nameNb: 'Stjernelys-klarinett', descriptionNb: 'Krystallklar magisk klang!', cost: 110, emoji: '💎' },
-  { id: 'clarinet_elder', slot: 'clarinet', nameNb: 'Oldtidens trylleklarinett', descriptionNb: 'Skåret ut av legendarisk trolltre', cost: 160, emoji: '🪄' },
+  // Cornets
+  { id: 'cornet_classic', slot: 'instrument', nameNb: 'Klassisk messingkornett', descriptionNb: 'Skinnende gyllen korpskornett med 3 ventiler', cost: 0, emoji: '🎺' },
+  { id: 'cornet_silver', slot: 'instrument', nameNb: 'Blank sølvkornett', descriptionNb: 'Sølvblank konsertkornett for 17. mai!', cost: 65, emoji: '🥈' },
+  { id: 'cornet_starlight', slot: 'instrument', nameNb: 'Stjernelys-kornett', descriptionNb: 'Magisk krystallblå kornett som glitrer!', cost: 110, emoji: '💎' },
+  { id: 'cornet_royal', slot: 'instrument', nameNb: 'Oldtidens gullkornett', descriptionNb: 'Legendarisk gullkornett med rubin-ventiler!', cost: 160, emoji: '👑' },
 ];
 
 export const STICKERS: StickerDef[] = [
@@ -51,14 +51,14 @@ export const STICKERS: StickerDef[] = [
   { id: 'sticker_perfect', nameNb: 'Tre gullstjerner!', descriptionNb: 'Få 3 stjerner på et nivå', emoji: '🌟' },
   { id: 'sticker_world1', nameNb: 'Starttone-mester', descriptionNb: 'Fullfør hele Verden 1 (E, D, C)', emoji: '🎵' },
   { id: 'sticker_world2', nameNb: 'Fem venner på rad', descriptionNb: 'Fullfør Verden 2 (C–G)', emoji: '🕯️' },
-  { id: 'sticker_world4', nameNb: 'Over kneika!', descriptionNb: 'Fullfør Astronomitårnet (C2–G2)', emoji: '🔭' },
+  { id: 'sticker_world4', nameNb: 'Opp i høyden!', descriptionNb: 'Fullfør Astronomitårnet (C2–G2)', emoji: '🔭' },
   { id: 'sticker_world5', nameNb: 'Fortegn-trollmann', descriptionNb: 'Fullfør Den forbudte skogen (# og b)', emoji: '🌲' },
-  { id: 'sticker_world6', nameNb: 'Kjellerdykker', descriptionNb: 'Mestre de dype klarinett-tonene', emoji: '🦇' },
+  { id: 'sticker_world6', nameNb: 'Kjellerdykker', descriptionNb: 'Mestre de dype kornett-tonene', emoji: '🦇' },
   { id: 'sticker_world8', nameNb: 'Nøkkelmester', descriptionNb: 'Mestre 2–3 fortegn og ♮', emoji: '🗝️' },
-  { id: 'sticker_world10', nameNb: 'Hovedkorps-legende', descriptionNb: 'Fullfør alle 10 verdener!', emoji: '🏆' },
+  { id: 'sticker_world10', nameNb: 'Solokornett-legende', descriptionNb: 'Fullfør alle 10 verdener!', emoji: '🏆' },
   { id: 'sticker_streak3', nameNb: '3 dagers flamme', descriptionNb: 'Øv 3 dager på rad', emoji: '🔥' },
   { id: 'sticker_notes50', nameNb: '50 riktige noter', descriptionNb: 'Svar riktig på 50 noter totalt', emoji: '✨' },
-  { id: 'sticker_lightning15', nameNb: 'Lynrask klarinett', descriptionNb: 'Klare minst 15 riktige i Lynrunden', emoji: '⚡' },
+  { id: 'sticker_lightning15', nameNb: 'Lynrask kornett', descriptionNb: 'Klare minst 15 riktige i Lynrunden', emoji: '⚡' },
 ];
 
 export function evaluateNewlyEarnedStickers(state: GameState): string[] {

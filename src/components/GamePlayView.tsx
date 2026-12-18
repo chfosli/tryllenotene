@@ -13,13 +13,13 @@ import {
   Wand2,
 } from 'lucide-react';
 import {
-  playClarinetNote,
+  playCornetNote,
   playGentleNudge,
   playLevelFanfare,
   playMelodySequence,
   playSparkleSuccess,
   unlockAudio,
-} from '../audio/clarinetAudio';
+} from '../audio/cornetAudio';
 import {
   KEY_SIGNATURES,
   formatNoteName,
@@ -29,7 +29,7 @@ import {
   getPitchClassKey,
 } from '../data/notes';
 import type { LevelDef, NoteDefinition, PlayerProfile } from '../types/game';
-import { ClarinetFingering } from './ClarinetFingering';
+import { CornetFingering } from './CornetFingering';
 import { MusicStaff } from './MusicStaff';
 import { OwlMascot } from './OwlMascot';
 
@@ -299,7 +299,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
       recordStat(currentNote.id, true);
       const wasFirstTry = !hadWrongOnCurrent;
       setStreakInRound((s) => s + 1);
-      playClarinetNote(currentNote.id, player.soundTransposition, level.mode === 'melody' ? 0.55 : 0.7);
+      playCornetNote(currentNote.id, player.soundTransposition, level.mode === 'melody' ? 0.55 : 0.7);
       if (level.mode !== 'melody') {
         playSparkleSuccess();
       }
@@ -336,7 +336,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
       recordStat(currentNote.id, true);
       const wasFirstTry = !hadWrongOnCurrent;
       setStreakInRound((s) => s + 1);
-      playClarinetNote(currentNote.id, player.soundTransposition, 0.72);
+      playCornetNote(currentNote.id, player.soundTransposition, 0.72);
       playSparkleSuccess();
       setFeedback({
         type: 'correct',
@@ -529,7 +529,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
           <button
             onClick={() => {
               unlockAudio();
-              playClarinetNote(currentNote.id, player.soundTransposition, 0.75);
+              playCornetNote(currentNote.id, player.soundTransposition, 0.75);
             }}
             className="magic-btn flex items-center gap-1.5 rounded-xl border border-sky-400/40 bg-sky-500/20 px-3 py-1.5 text-xs font-bold text-sky-100"
           >
@@ -595,7 +595,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
 
         {showFingeringHint && player.showFingering && (
           <div className="shrink-0">
-            <ClarinetFingering noteId={currentNote.id} compact />
+            <CornetFingering noteId={currentNote.id} compact />
           </div>
         )}
       </div>
