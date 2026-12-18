@@ -289,7 +289,7 @@ export const MusicStaff: React.FC<MusicStaffProps> = ({
   const keySig = KEY_SIGNATURES[keySignature];
   const staffLines = [0, 2, 4, 6, 8];
   const width = mode === 'melody' ? Math.max(580, 175 + melody.length * 64) : 540;
-  const height = 286;
+  const height = 302;
 
   // Compute interactive step range for placement mode
   const interactiveSteps: number[] = [];

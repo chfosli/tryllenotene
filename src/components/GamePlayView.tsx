@@ -117,8 +117,8 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
     const min = Math.min(...steps);
     const max = Math.max(...steps);
     return {
-      minPlaceStep: Math.max(-7, min - 1),
-      maxPlaceStep: Math.min(14, max + 1),
+      minPlaceStep: Math.max(-6, min - 1),
+      maxPlaceStep: Math.min(13, max + 1),
     };
   }, [level.notePool]);
 

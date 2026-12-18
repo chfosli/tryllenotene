@@ -49,7 +49,7 @@ export const WARDROBE_ITEMS: WardrobeItemDef[] = [
 export const STICKERS: StickerDef[] = [
   { id: 'sticker_first_level', nameNb: 'Første uglepost!', descriptionNb: 'Fullfør ditt aller første nivå', emoji: '🦉' },
   { id: 'sticker_perfect', nameNb: 'Tre gullstjerner!', descriptionNb: 'Få 3 stjerner på et nivå', emoji: '🌟' },
-  { id: 'sticker_world1', nameNb: 'Starttone-mester', descriptionNb: 'Fullfør hele Verden 1 (E, D, C)', emoji: '🎵' },
+  { id: 'sticker_world1', nameNb: 'Starttone-mester', descriptionNb: 'Fullfør hele Verden 1 (C, D, E)', emoji: '🎵' },
   { id: 'sticker_world2', nameNb: 'Fem venner på rad', descriptionNb: 'Fullfør Verden 2 (C–G)', emoji: '🕯️' },
   { id: 'sticker_world4', nameNb: 'Opp i høyden!', descriptionNb: 'Fullfør Astronomitårnet (C2–G2)', emoji: '🔭' },
   { id: 'sticker_world5', nameNb: 'Fortegn-trollmann', descriptionNb: 'Fullfør Den forbudte skogen (# og b)', emoji: '🌲' },
