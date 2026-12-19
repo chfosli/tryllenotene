@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import type { GameState, NotationSystem, OwlHouse } from '../types/game';
+import type { GameState, InstrumentId, NotationSystem, OwlHouse } from '../types/game';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
@@ -14,6 +14,8 @@ export const supabase =
 const LOCAL_STATE_KEY = 'tryllenotene_state_v1';
 const LOCAL_TOKEN_KEY = 'tryllenotene_token_v1';
 
+const VALID_INSTRUMENTS: InstrumentId[] = ['cornet', 'althorn', 'trombone', 'baritone', 'tuba'];
+
 export function saveLocalGameState(state: GameState): void {
   try {
     localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify(state));
@@ -26,11 +28,21 @@ export function saveLocalGameState(state: GameState): void {
 export function normalizeGameState(state: GameState): GameState {
   const rawEq = state.player.equippedItems as unknown as Record<string, string | null>;
   const rawTransp = state.player.soundTransposition as string;
+  const rawInst = (state.player as unknown as { instrument?: string }).instrument;
+  const instrument: InstrumentId = VALID_INSTRUMENTS.includes(rawInst as InstrumentId)
+    ? (rawInst as InstrumentId)
+    : 'cornet';
+
   return {
     ...state,
     player: {
       ...state.player,
-      soundTransposition: rawTransp === 'concert_c' ? 'concert_c' : 'bb_cornet',
+      instrument,
+      soundTransposition: rawTransp === 'concert_c' ? 'concert_c' : 'instrument_native',
+      trickyRoundsCompleted: state.player.trickyRoundsCompleted ?? 0,
+      trickyPerfectCount: state.player.trickyPerfectCount ?? 0,
+      customRoundsCompleted: state.player.customRoundsCompleted ?? 0,
+      lightningRoundsCompleted: state.player.lightningRoundsCompleted ?? 0,
       equippedItems: {
         hat: rawEq.hat ?? null,
         scarf: rawEq.scarf ?? `scarf_${state.player.owlHouse}`,
@@ -73,6 +85,7 @@ export async function registerPlayerRemote(params: {
   magicCode: string;
   owlHouse: OwlHouse;
   notationSystem: NotationSystem;
+  instrument: InstrumentId;
 }): Promise<GameState> {
   if (!supabase) {
     throw new Error('SUPABASE_NOT_CONFIGURED');
@@ -82,6 +95,7 @@ export async function registerPlayerRemote(params: {
     p_magic_code: params.magicCode,
     p_owl_house: params.owlHouse,
     p_notation_system: params.notationSystem,
+    p_instrument: params.instrument,
   });
 
   if (error) {

@@ -1,9 +1,10 @@
 import React from 'react';
-import type { EquippedItems, OwlHouse } from '../types/game';
+import type { EquippedItems, InstrumentId, OwlHouse } from '../types/game';
 
 interface OwlMascotProps {
   equipped?: EquippedItems;
   house?: OwlHouse;
+  instrumentType?: InstrumentId;
   mood?: 'happy' | 'cheering' | 'thinking' | 'teaching';
   size?: 'sm' | 'md' | 'lg';
   className?: string;
@@ -27,6 +28,7 @@ const HOUSE_DEFAULT_SCARF: Record<OwlHouse, string> = {
 export const OwlMascot: React.FC<OwlMascotProps> = ({
   equipped,
   house = 'crimson',
+  instrumentType = 'cornet',
   mood = 'happy',
   size = 'md',
   className = '',
@@ -35,37 +37,37 @@ export const OwlMascot: React.FC<OwlMascotProps> = ({
   const scarf = SCARF_COLORS[scarfKey] ?? SCARF_COLORS.scarf_crimson;
   const hat = equipped?.hat ?? null;
   const accessory = equipped?.accessory ?? null;
-  const instrument = equipped?.instrument ?? 'cornet_classic';
+  const finish = equipped?.instrument ?? 'cornet_classic';
 
   const sizeClass =
     size === 'sm' ? 'h-20 w-20' : size === 'lg' ? 'h-44 w-44' : 'h-28 w-28';
 
-  const cornetMain =
-    instrument === 'cornet_silver'
+  const brassMain =
+    finish === 'cornet_silver'
       ? '#e2e8f0'
-      : instrument === 'cornet_starlight'
+      : finish === 'cornet_starlight'
         ? '#38bdf8'
-        : instrument === 'cornet_royal'
+        : finish === 'cornet_royal'
           ? '#facc15'
           : '#eab308';
 
-  const cornetStroke =
-    instrument === 'cornet_silver'
+  const brassStroke =
+    finish === 'cornet_silver'
       ? '#64748b'
-      : instrument === 'cornet_starlight'
+      : finish === 'cornet_starlight'
         ? '#0369a1'
         : '#92400e';
 
-  const valveCapColor =
-    instrument === 'cornet_royal'
+  const accentCap =
+    finish === 'cornet_royal'
       ? '#ef4444'
-      : instrument === 'cornet_starlight'
+      : finish === 'cornet_starlight'
         ? '#f0f9ff'
         : '#fef9c3';
 
   return (
     <div className={`relative inline-flex items-center justify-center ${sizeClass} ${className}`}>
-      <svg viewBox="0 0 160 160" className="h-full w-full drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]">
+      <svg viewBox="0 0 164 160" className="h-full w-full drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]">
         {/* Soft magical glow behind owl */}
         <circle cx="80" cy="86" r="56" fill="rgba(250, 204, 21, 0.12)" />
 
@@ -121,7 +123,6 @@ export const OwlMascot: React.FC<OwlMascotProps> = ({
         />
         <rect x="57" y="104" width="9" height="12" rx="2" fill={scarf.stripe} />
         <rect x="94" y="104" width="9" height="12" rx="2" fill={scarf.stripe} />
-        {/* Scarf tail */}
         <path d="M 98 110 L 114 134 L 101 138 L 89 114 Z" fill={scarf.main} />
         <line x1="96" y1="123" x2="108" y2="120" stroke={scarf.stripe} strokeWidth="4" />
 
@@ -168,47 +169,96 @@ export const OwlMascot: React.FC<OwlMascotProps> = ({
           </g>
         )}
         {accessory === 'acc_snitch' && (
-          <g transform="translate(128, 42)">
+          <g transform="translate(130, 40)">
             <path d="M -14 0 Q -6 -10 0 -2" stroke="#f8fafc" strokeWidth="2.5" fill="none" />
             <path d="M 14 0 Q 6 -10 0 -2" stroke="#f8fafc" strokeWidth="2.5" fill="none" />
             <circle cx="0" cy="0" r="6" fill="#facc15" stroke="#b45309" strokeWidth="1.5" />
           </g>
         )}
 
-        {/* Held Brass/Silver/Magic Cornet */}
-        <g transform="translate(88, 98) rotate(-14)">
-          {/* Mouthpiece */}
-          <polygon points="0,12 6,13.5 6,16.5 0,18" fill="#e2e8f0" stroke="#475569" strokeWidth="0.9" />
-          {/* Compact cornet loop */}
-          <rect x="6" y="13" width="38" height="4.5" rx="2" fill={cornetMain} stroke={cornetStroke} strokeWidth="1.1" />
-          <path
-            d="M 12 17.5 Q 10 25 18 25 L 36 25 Q 42 25 42 18"
-            fill="none"
-            stroke={cornetMain}
-            strokeWidth="3.5"
-            strokeLinecap="round"
-          />
-          {/* 3 mini valves */}
-          <rect x="19" y="9" width="3.5" height="12" rx="1" fill={cornetMain} stroke={cornetStroke} strokeWidth="0.9" />
-          <rect x="24.5" y="9" width="3.5" height="12" rx="1" fill={cornetMain} stroke={cornetStroke} strokeWidth="0.9" />
-          <rect x="30" y="9" width="3.5" height="12" rx="1" fill={cornetMain} stroke={cornetStroke} strokeWidth="0.9" />
-          <circle cx="20.75" cy="8.2" r="1.7" fill={valveCapColor} />
-          <circle cx="26.25" cy="8.2" r="1.7" fill={valveCapColor} />
-          <circle cx="31.75" cy="8.2" r="1.7" fill={valveCapColor} />
-          {/* Flared cornet bell */}
-          <path
-            d="M 41 13 Q 50 11 56 3 L 56 27 Q 50 19 41 17.5 Z"
-            fill={cornetMain}
-            stroke={cornetStroke}
-            strokeWidth="1.2"
-          />
-          {instrument === 'cornet_starlight' && (
-            <text x="48" y="4" fontSize="11" fill="#7dd3fc">✦</text>
-          )}
-          {instrument === 'cornet_royal' && (
-            <text x="48" y="4" fontSize="11" fill="#facc15">★</text>
-          )}
-        </g>
+        {/* ==================== HELD INSTRUMENT (ALL 5 TYPES!) ==================== */}
+        {instrumentType === 'cornet' && (
+          <g transform="translate(88, 98) rotate(-14)">
+            <polygon points="0,12 6,13.5 6,16.5 0,18" fill="#e2e8f0" stroke="#475569" strokeWidth="0.9" />
+            <rect x="6" y="13" width="38" height="4.5" rx="2" fill={brassMain} stroke={brassStroke} strokeWidth="1.1" />
+            <path d="M 12 17.5 Q 10 25 18 25 L 36 25 Q 42 25 42 18" fill="none" stroke={brassMain} strokeWidth="3.5" strokeLinecap="round" />
+            <rect x="19" y="9" width="3.5" height="12" rx="1" fill={brassMain} stroke={brassStroke} strokeWidth="0.9" />
+            <rect x="24.5" y="9" width="3.5" height="12" rx="1" fill={brassMain} stroke={brassStroke} strokeWidth="0.9" />
+            <rect x="30" y="9" width="3.5" height="12" rx="1" fill={brassMain} stroke={brassStroke} strokeWidth="0.9" />
+            <circle cx="20.75" cy="8.2" r="1.7" fill={accentCap} />
+            <circle cx="26.25" cy="8.2" r="1.7" fill={accentCap} />
+            <circle cx="31.75" cy="8.2" r="1.7" fill={accentCap} />
+            <path d="M 41 13 Q 50 11 56 3 L 56 27 Q 50 19 41 17.5 Z" fill={brassMain} stroke={brassStroke} strokeWidth="1.2" />
+          </g>
+        )}
+
+        {instrumentType === 'trombone' && (
+          <g transform="translate(82, 102) rotate(-22)">
+            {/* Back bell bow */}
+            <path d="M 4 10 L 34 10" stroke={brassMain} strokeWidth="4" strokeLinecap="round" />
+            <path d="M 4 10 Q -2 10 -2 15 Q -2 20 4 20 L 66 20 Q 71 20 71 24 Q 71 28 66 28 L 16 28" fill="none" stroke={brassMain} strokeWidth="3.6" strokeLinecap="round" />
+            {/* Slide brace */}
+            <line x1="22" y1="10" x2="22" y2="28" stroke={accentCap} strokeWidth="2.5" />
+            {/* Flared bell */}
+            <path d="M 32 7.5 Q 42 6 48 -2 L 48 22 Q 42 14 32 12.5 Z" fill={brassMain} stroke={brassStroke} strokeWidth="1.2" />
+          </g>
+        )}
+
+        {(instrumentType === 'althorn' || instrumentType === 'baritone' || instrumentType === 'tuba') && (
+          <g
+            transform={
+              instrumentType === 'tuba'
+                ? 'translate(106, 72) scale(1.14)'
+                : instrumentType === 'baritone'
+                  ? 'translate(108, 78) scale(0.98)'
+                  : 'translate(110, 84) scale(0.84)'
+            }
+          >
+            {/* Oval upright brass wrap */}
+            <rect
+              x="4"
+              y="20"
+              width="32"
+              height="44"
+              rx="14"
+              fill="none"
+              stroke={brassMain}
+              strokeWidth={instrumentType === 'tuba' ? 7 : instrumentType === 'baritone' ? 5.5 : 4.5}
+            />
+            <rect
+              x="4"
+              y="20"
+              width="32"
+              height="44"
+              rx="14"
+              fill="none"
+              stroke={brassStroke}
+              strokeWidth="1"
+            />
+            {/* Upward flared bell */}
+            <path
+              d={
+                instrumentType === 'tuba'
+                  ? 'M 6 24 Q 2 10 -4 0 L 28 0 Q 22 10 18 24 Z'
+                  : 'M 7 24 Q 4 12 1 3 L 23 3 Q 20 12 17 24 Z'
+              }
+              fill={brassMain}
+              stroke={brassStroke}
+              strokeWidth="1.2"
+            />
+            {/* 3 tiny valves */}
+            <circle cx="15" cy="36" r="2.2" fill={accentCap} />
+            <circle cx="21" cy="36" r="2.2" fill={accentCap} />
+            <circle cx="27" cy="36" r="2.2" fill={accentCap} />
+          </g>
+        )}
+
+        {finish === 'cornet_starlight' && (
+          <text x="136" y="88" fontSize="12" fill="#7dd3fc">✦</text>
+        )}
+        {finish === 'cornet_royal' && (
+          <text x="136" y="88" fontSize="12" fill="#facc15">★</text>
+        )}
 
         {/* Hats */}
         {hat === 'hat_wizard' && (

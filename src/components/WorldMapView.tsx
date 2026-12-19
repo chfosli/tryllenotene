@@ -64,6 +64,7 @@ export const WorldMapView: React.FC<WorldMapViewProps> = ({ gameState, onStartLe
             <OwlMascot
               equipped={player.equippedItems}
               house={player.owlHouse}
+              instrumentType={player.instrument}
               mood="happy"
               size="md"
               className="animate-float shrink-0"

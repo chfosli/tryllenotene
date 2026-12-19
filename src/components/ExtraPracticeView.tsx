@@ -3,10 +3,11 @@ import { Flame, FlaskConical, Play, Sparkles, Timer, Zap } from 'lucide-react';
 import { ALL_NOTES, KEY_SIGNATURES, formatNoteName, getNoteById } from '../data/notes';
 import { ALL_LEVELS } from '../data/worlds';
 import type { CustomPracticeConfig, GameState, KeySignatureId, LevelDef } from '../types/game';
+import type { PracticeKind } from './GamePlayView';
 
 interface ExtraPracticeViewProps {
   gameState: GameState;
-  onStartCustomLevel: (level: LevelDef, isLightning?: boolean) => void;
+  onStartCustomLevel: (level: LevelDef, practiceKind: PracticeKind) => void;
 }
 
 const REGISTERS = [
@@ -30,7 +31,6 @@ export const ExtraPracticeView: React.FC<ExtraPracticeViewProps> = ({
     questionCount: 12,
   });
 
-  // Compute weakest practiced notes for "Trylle-nøtter"
   const trickyNotes = useMemo(() => {
     const entries = Object.entries(noteStats)
       .map(([noteId, stat]) => {
@@ -44,7 +44,6 @@ export const ExtraPracticeView: React.FC<ExtraPracticeViewProps> = ({
     return entries.slice(0, 5);
   }, [noteStats]);
 
-  // Unlocked note pool for Lightning Round
   const unlockedNotePool = useMemo(() => {
     const set = new Set<string>();
     for (let i = 0; i < ALL_LEVELS.length; i++) {
@@ -75,7 +74,7 @@ export const ExtraPracticeView: React.FC<ExtraPracticeViewProps> = ({
       questionCount: 10,
       coinReward: 20,
     };
-    onStartCustomLevel(lvl, false);
+    onStartCustomLevel(lvl, 'tricky');
   };
 
   const handleStartLightning = () => {
@@ -92,13 +91,13 @@ export const ExtraPracticeView: React.FC<ExtraPracticeViewProps> = ({
       questionCount: 60,
       coinReward: 25,
     };
-    onStartCustomLevel(lvl, true);
+    onStartCustomLevel(lvl, 'lightning');
   };
 
   const toggleRegister = (id: 'low' | 'mid' | 'high' | 'top') => {
     setConfig((prev) => {
       const exists = prev.registerIds.includes(id);
-      if (exists && prev.registerIds.length === 1) return prev; // Keep at least 1
+      if (exists && prev.registerIds.length === 1) return prev;
       return {
         ...prev,
         registerIds: exists ? prev.registerIds.filter((r) => r !== id) : [...prev.registerIds, id],
@@ -115,7 +114,6 @@ export const ExtraPracticeView: React.FC<ExtraPracticeViewProps> = ({
       if (!inRange) return false;
 
       if (config.mode === 'place') {
-        // Place mode uses diatonic notes matching the key signature
         const expectedAcc = keySig.sharps.includes(n.letter as 'F' | 'C' | 'G')
           ? '#'
           : keySig.flats.includes(n.letter as 'B' | 'E' | 'A')
@@ -128,7 +126,6 @@ export const ExtraPracticeView: React.FC<ExtraPracticeViewProps> = ({
         return true;
       }
 
-      // Diatonic notes in the chosen key signature
       const expectedAcc = keySig.sharps.includes(n.letter as 'F' | 'C' | 'G')
         ? '#'
         : keySig.flats.includes(n.letter as 'B' | 'E' | 'A')
@@ -154,7 +151,7 @@ export const ExtraPracticeView: React.FC<ExtraPracticeViewProps> = ({
       questionCount: config.questionCount,
       coinReward: 22,
     };
-    onStartCustomLevel(lvl, false);
+    onStartCustomLevel(lvl, 'custom');
   };
 
   return (
@@ -164,15 +161,20 @@ export const ExtraPracticeView: React.FC<ExtraPracticeViewProps> = ({
         {/* Adaptive Tricky Notes */}
         <div className="enchanted-panel flex flex-col justify-between rounded-3xl p-5">
           <div>
-            <div className="flex items-center gap-2 text-amber-300">
-              <Flame className="h-5 w-5" />
-              <span className="text-xs font-extrabold uppercase tracking-wider">Smart repetisjon</span>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-amber-300">
+                <Flame className="h-5 w-5" />
+                <span className="text-xs font-extrabold uppercase tracking-wider">Smart repetisjon</span>
+              </div>
+              <span className="rounded-full bg-amber-500/20 border border-amber-400/35 px-3 py-0.5 text-xs font-extrabold text-amber-200">
+                🌰 {player.trickyRoundsCompleted} runder
+              </span>
             </div>
             <h3 className="mt-1 text-2xl font-extrabold text-amber-50">
               Øv på trylle-nøttene mine
             </h3>
             <p className="mt-1 text-sm font-semibold text-slate-300">
-              Spillet finner automatisk de notene du har bommet mest på, så de blir superlette!
+              Spillet finner automatisk de notene du har bommet mest på, så de blir superlette – og gir egne klistremerker!
             </p>
 
             {trickyNotes.length > 0 ? (
@@ -211,20 +213,25 @@ export const ExtraPracticeView: React.FC<ExtraPracticeViewProps> = ({
         {/* Optional Lightning Round */}
         <div className="enchanted-panel flex flex-col justify-between rounded-3xl p-5">
           <div>
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-sky-300">
                 <Zap className="h-5 w-5" />
                 <span className="text-xs font-extrabold uppercase tracking-wider">Valgfri utfordring</span>
               </div>
-              <span className="rounded-full bg-sky-500/20 border border-sky-400/35 px-3 py-0.5 text-xs font-extrabold text-sky-200">
-                Rekord: {player.lightningBestScore} noter
-              </span>
+              <div className="flex items-center gap-1.5">
+                <span className="rounded-full bg-sky-500/20 border border-sky-400/35 px-2.5 py-0.5 text-xs font-extrabold text-sky-200">
+                  ⚡ {player.lightningRoundsCompleted} runder
+                </span>
+                <span className="rounded-full bg-indigo-500/25 border border-indigo-400/35 px-2.5 py-0.5 text-xs font-extrabold text-indigo-200">
+                  Rekord: {player.lightningBestScore}
+                </span>
+              </div>
             </div>
             <h3 className="mt-1 text-2xl font-extrabold text-amber-50">
               Flyvende noter (Lynrunde)
             </h3>
             <p className="mt-1 text-sm font-semibold text-slate-300">
-              60 sekunder med noter fra verdene du har låst opp! Helt frivillig – perfekt for å bli lynrask i korpset.
+              60 sekunder med noter fra verdene du har låst opp! Helt frivillig – slå din egen rekord og samle lyn-klistremerker!
             </p>
           </div>
 
@@ -240,9 +247,14 @@ export const ExtraPracticeView: React.FC<ExtraPracticeViewProps> = ({
 
       {/* Row 2: Custom Practice Room ("Tryllebrygg") */}
       <div className="enchanted-panel rounded-3xl p-5 sm:p-6">
-        <div className="flex items-center gap-2 text-emerald-300">
-          <FlaskConical className="h-5 w-5" />
-          <span className="text-xs font-extrabold uppercase tracking-wider">Eget øvingsrom</span>
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-emerald-300">
+            <FlaskConical className="h-5 w-5" />
+            <span className="text-xs font-extrabold uppercase tracking-wider">Eget øvingsrom</span>
+          </div>
+          <span className="rounded-full bg-emerald-500/20 border border-emerald-400/35 px-3 py-0.5 text-xs font-extrabold text-emerald-200">
+            🧪 {player.customRoundsCompleted} brygg fullført
+          </span>
         </div>
         <h3 className="mt-1 text-2xl font-extrabold text-amber-50">
           Lag ditt eget «Tryllebrygg»

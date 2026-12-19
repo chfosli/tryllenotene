@@ -1,4 +1,5 @@
-import type { GameState, OwlHouse, StickerDef, WardrobeItemDef } from '../types/game';
+import type { GameState, InstrumentId, OwlHouse, StickerCategory, StickerDef, WardrobeItemDef } from '../types/game';
+import { getInstrumentConfig } from './instruments';
 import { WORLDS } from './worlds';
 
 export const OWL_HOUSES: { id: OwlHouse; nameNb: string; mottoNb: string; gradient: string; ring: string; emoji: string }[] = [
@@ -19,7 +20,7 @@ export const MAGIC_SYMBOLS: { id: string; emoji: string; labelNb: string }[] = [
   { id: 'castle', emoji: '🏰', labelNb: 'Slott' },
 ];
 
-export const WARDROBE_ITEMS: WardrobeItemDef[] = [
+const STATIC_WARDROBE_ITEMS: WardrobeItemDef[] = [
   // Scarves
   { id: 'scarf_crimson', slot: 'scarf', nameNb: 'Rødt & gull skjerf', descriptionNb: 'Varmt skjerf fra Rød Gullvinge', cost: 0, emoji: '🧣' },
   { id: 'scarf_sapphire', slot: 'scarf', nameNb: 'Blått & bronse skjerf', descriptionNb: 'Klokt skjerf fra Blå Stjerneravn', cost: 25, emoji: '🧣' },
@@ -38,31 +39,250 @@ export const WARDROBE_ITEMS: WardrobeItemDef[] = [
   { id: 'acc_starglasses', slot: 'accessory', nameNb: 'Gullstjerne-briller', descriptionNb: 'Glitrer hver gang du treffer rett', cost: 70, emoji: '🕶️' },
   { id: 'acc_cape', slot: 'accessory', nameNb: 'Magisk stjernekappe', descriptionNb: 'Lilla konsertkappe med gullkant', cost: 90, emoji: '🦸' },
   { id: 'acc_snitch', slot: 'accessory', nameNb: 'Flyvende gullvinge', descriptionNb: 'En liten gullkule som svever ved uglen!', cost: 140, emoji: '✨' },
+];
 
-  // Cornets
-  { id: 'cornet_classic', slot: 'instrument', nameNb: 'Klassisk messingkornett', descriptionNb: 'Skinnende gyllen korpskornett med 3 ventiler', cost: 0, emoji: '🎺' },
-  { id: 'cornet_silver', slot: 'instrument', nameNb: 'Blank sølvkornett', descriptionNb: 'Sølvblank konsertkornett for 17. mai!', cost: 65, emoji: '🥈' },
-  { id: 'cornet_starlight', slot: 'instrument', nameNb: 'Stjernelys-kornett', descriptionNb: 'Magisk krystallblå kornett som glitrer!', cost: 110, emoji: '💎' },
-  { id: 'cornet_royal', slot: 'instrument', nameNb: 'Oldtidens gullkornett', descriptionNb: 'Legendarisk gullkornett med rubin-ventiler!', cost: 160, emoji: '👑' },
+export function getWardrobeItemsForInstrument(instrumentId: InstrumentId): WardrobeItemDef[] {
+  const inst = getInstrumentConfig(instrumentId);
+  const lower = inst.nameNb.toLowerCase();
+  const hyphen = lower === 'althorn' ? '-' : '';
+  const detail =
+    inst.mechanism === 'slide' ? 'med glitrende trekk!' : 'med skinnende ventiler!';
+
+  return [
+    ...STATIC_WARDROBE_ITEMS,
+    {
+      id: 'cornet_classic',
+      slot: 'instrument',
+      nameNb: `Klassisk messing${hyphen}${lower}`,
+      descriptionNb: `Skinnende gyllen korps${hyphen}${lower} ${detail}`,
+      cost: 0,
+      emoji: '🎺',
+    },
+    {
+      id: 'cornet_silver',
+      slot: 'instrument',
+      nameNb: `Blank sølv${hyphen}${lower}`,
+      descriptionNb: `Sølvblank konsert${hyphen}${lower} klar for 17. mai!`,
+      cost: 65,
+      emoji: '🥈',
+    },
+    {
+      id: 'cornet_starlight',
+      slot: 'instrument',
+      nameNb: `Stjernelys-${lower}`,
+      descriptionNb: `Magisk krystallblå ${lower} som glitrer i mørket!`,
+      cost: 110,
+      emoji: '💎',
+    },
+    {
+      id: 'cornet_royal',
+      slot: 'instrument',
+      nameNb: `Oldtidens gull${hyphen}${lower}`,
+      descriptionNb: `Legendarisk gull${hyphen}${lower} med rubindetaljer!`,
+      cost: 160,
+      emoji: '👑',
+    },
+  ];
+}
+
+export const STICKER_CATEGORIES: { id: StickerCategory; titleNb: string; emoji: string }[] = [
+  { id: 'tricky', titleNb: 'Smart repetisjon (Trylle-nøtter)', emoji: '🌰' },
+  { id: 'lightning', titleNb: 'Valgfri utfordring (Lynrunde)', emoji: '⚡' },
+  { id: 'custom', titleNb: 'Eget øvingsrom (Tryllebrygg)', emoji: '🧪' },
+  { id: 'campaign', titleNb: 'Notereisen (Verdener)', emoji: '🗺️' },
+  { id: 'milestone', titleNb: 'Korps-milepæler', emoji: '🏆' },
 ];
 
 export const STICKERS: StickerDef[] = [
-  { id: 'sticker_first_level', nameNb: 'Første uglepost!', descriptionNb: 'Fullfør ditt aller første nivå', emoji: '🦉' },
-  { id: 'sticker_perfect', nameNb: 'Tre gullstjerner!', descriptionNb: 'Få 3 stjerner på et nivå', emoji: '🌟' },
-  { id: 'sticker_world1', nameNb: 'Starttone-mester', descriptionNb: 'Fullfør hele Verden 1 (C, D, E)', emoji: '🎵' },
-  { id: 'sticker_world2', nameNb: 'Fem venner på rad', descriptionNb: 'Fullfør Verden 2 (C–G)', emoji: '🕯️' },
-  { id: 'sticker_world4', nameNb: 'Opp i høyden!', descriptionNb: 'Fullfør Astronomitårnet (C2–G2)', emoji: '🔭' },
-  { id: 'sticker_world5', nameNb: 'Fortegn-trollmann', descriptionNb: 'Fullfør Den forbudte skogen (# og b)', emoji: '🌲' },
-  { id: 'sticker_world6', nameNb: 'Kjellerdykker', descriptionNb: 'Mestre de dype kornett-tonene', emoji: '🦇' },
-  { id: 'sticker_world8', nameNb: 'Nøkkelmester', descriptionNb: 'Mestre 2–3 fortegn og ♮', emoji: '🗝️' },
-  { id: 'sticker_world10', nameNb: 'Solokornett-legende', descriptionNb: 'Fullfør alle 10 verdener!', emoji: '🏆' },
-  { id: 'sticker_streak3', nameNb: '3 dagers flamme', descriptionNb: 'Øv 3 dager på rad', emoji: '🔥' },
-  { id: 'sticker_notes50', nameNb: '50 riktige noter', descriptionNb: 'Svar riktig på 50 noter totalt', emoji: '✨' },
-  { id: 'sticker_lightning15', nameNb: 'Lynrask kornett', descriptionNb: 'Klare minst 15 riktige i Lynrunden', emoji: '⚡' },
+  // ---- SMART REPETISJON (Trylle-nøtter) ----
+  {
+    id: 'sticker_tricky_1',
+    category: 'tricky',
+    nameNb: 'Nøtteknekker!',
+    descriptionNb: 'Fullfør din første runde med Smart repetisjon',
+    emoji: '🌰',
+  },
+  {
+    id: 'sticker_tricky_3',
+    category: 'tricky',
+    nameNb: 'Tålmodig trollmann',
+    descriptionNb: 'Fullfør 3 runder med Smart repetisjon',
+    emoji: '🧠',
+  },
+  {
+    id: 'sticker_tricky_10',
+    category: 'tricky',
+    nameNb: 'Nøttemester!',
+    descriptionNb: 'Fullfør 10 runder med Smart repetisjon',
+    emoji: '💎',
+  },
+  {
+    id: 'sticker_tricky_perfect',
+    category: 'tricky',
+    nameNb: 'Perfekt nøtteknekk!',
+    descriptionNb: 'Få 100 % riktig på en Smart repetisjon-runde',
+    emoji: '🌟',
+  },
+
+  // ---- VALGFRI UTFORDRING (Lynrunde) ----
+  {
+    id: 'sticker_lightning_first',
+    category: 'lightning',
+    nameNb: 'Første lynrunde!',
+    descriptionNb: 'Prøv den valgfrie 60-sekunders lynrunden',
+    emoji: '🚀',
+  },
+  {
+    id: 'sticker_lightning_10',
+    category: 'lightning',
+    nameNb: 'Rask på labben',
+    descriptionNb: 'Klare minst 10 riktige noter i Lynrunden',
+    emoji: '💨',
+  },
+  {
+    id: 'sticker_lightning15',
+    category: 'lightning',
+    nameNb: 'Lynrask musikant',
+    descriptionNb: 'Klare minst 15 riktige i Lynrunden',
+    emoji: '⚡',
+  },
+  {
+    id: 'sticker_lightning_25',
+    category: 'lightning',
+    nameNb: 'Rumpeldunk-tempo!',
+    descriptionNb: 'Klare minst 25 riktige noter på 60 sekunder',
+    emoji: '🧹',
+  },
+  {
+    id: 'sticker_lightning_5rounds',
+    category: 'lightning',
+    nameNb: 'Lynrunde-entusiast',
+    descriptionNb: 'Fullfør 5 valgfrie lynrunder totalt',
+    emoji: '🌩️',
+  },
+
+  // ---- EGET ØVINGSROM (Tryllebrygg) ----
+  {
+    id: 'sticker_brew_first',
+    category: 'custom',
+    nameNb: 'Tryllebrygg-lærling',
+    descriptionNb: 'Lag og fullfør ditt første egne tryllebrygg',
+    emoji: '🧪',
+  },
+  {
+    id: 'sticker_brew_5',
+    category: 'custom',
+    nameNb: 'Mesterbrygger',
+    descriptionNb: 'Fullfør 5 runder i ditt eget øvingsrom',
+    emoji: '⚗️',
+  },
+
+  // ---- KAMPANJE / VERDENER ----
+  {
+    id: 'sticker_first_level',
+    category: 'campaign',
+    nameNb: 'Første uglepost!',
+    descriptionNb: 'Fullfør ditt aller første nivå',
+    emoji: '🦉',
+  },
+  {
+    id: 'sticker_perfect',
+    category: 'campaign',
+    nameNb: 'Tre gullstjerner!',
+    descriptionNb: 'Få 3 stjerner på et nivå',
+    emoji: '⭐',
+  },
+  {
+    id: 'sticker_world1',
+    category: 'campaign',
+    nameNb: 'Starttone-mester',
+    descriptionNb: 'Fullfør hele Verden 1 (C, D, E)',
+    emoji: '🎵',
+  },
+  {
+    id: 'sticker_world2',
+    category: 'campaign',
+    nameNb: 'Fem venner på rad',
+    descriptionNb: 'Fullfør Verden 2 (C–G)',
+    emoji: '🕯️',
+  },
+  {
+    id: 'sticker_world4',
+    category: 'campaign',
+    nameNb: 'Opp i høyden!',
+    descriptionNb: 'Fullfør Astronomitårnet (C2–G2)',
+    emoji: '🔭',
+  },
+  {
+    id: 'sticker_world5',
+    category: 'campaign',
+    nameNb: 'Fortegn-trollmann',
+    descriptionNb: 'Fullfør Den forbudte skogen (# og b)',
+    emoji: '🌲',
+  },
+  {
+    id: 'sticker_world6',
+    category: 'campaign',
+    nameNb: 'Kjellerdykker',
+    descriptionNb: 'Mestre de dype kjellertonene',
+    emoji: '🦇',
+  },
+  {
+    id: 'sticker_world8',
+    category: 'campaign',
+    nameNb: 'Nøkkelmester',
+    descriptionNb: 'Mestre 2–3 fortegn og ♮',
+    emoji: '🗝️',
+  },
+  {
+    id: 'sticker_world10',
+    category: 'campaign',
+    nameNb: 'Korps-legende',
+    descriptionNb: 'Fullfør alle 10 verdener!',
+    emoji: '🏆',
+  },
+
+  // ---- MILEPÆLER ----
+  {
+    id: 'sticker_streak3',
+    category: 'milestone',
+    nameNb: '3 dagers flamme',
+    descriptionNb: 'Øv 3 dager på rad',
+    emoji: '🔥',
+  },
+  {
+    id: 'sticker_streak7',
+    category: 'milestone',
+    nameNb: '7 dagers stjerneflamme',
+    descriptionNb: 'Øv 7 dager på rad – skikkelig korpsånd!',
+    emoji: '🎇',
+  },
+  {
+    id: 'sticker_notes50',
+    category: 'milestone',
+    nameNb: '50 riktige noter',
+    descriptionNb: 'Svar riktig på 50 noter totalt',
+    emoji: '✨',
+  },
+  {
+    id: 'sticker_notes150',
+    category: 'milestone',
+    nameNb: '150 riktige noter!',
+    descriptionNb: 'Svar riktig på 150 noter totalt',
+    emoji: '🎼',
+  },
+  {
+    id: 'sticker_wardrobe_3',
+    category: 'milestone',
+    nameNb: 'Stilig ugle!',
+    descriptionNb: 'Lås opp minst 3 nye ting i ugle-garderoben',
+    emoji: '🧙',
+  },
 ];
 
 export function evaluateNewlyEarnedStickers(state: GameState): string[] {
   const owned = new Set(state.unlockedRewards.filter((r) => r.type === 'sticker').map((r) => r.id));
+  const ownedWardrobeCount = state.unlockedRewards.filter((r) => r.type === 'wardrobe').length;
   const newlyEarned: string[] = [];
 
   const completedLevels = Object.entries(state.levelProgress).filter(([, p]) => p.stars > 0);
@@ -80,6 +300,24 @@ export function evaluateNewlyEarnedStickers(state: GameState): string[] {
     }
   };
 
+  // Smart repetisjon
+  check('sticker_tricky_1', state.player.trickyRoundsCompleted >= 1);
+  check('sticker_tricky_3', state.player.trickyRoundsCompleted >= 3);
+  check('sticker_tricky_10', state.player.trickyRoundsCompleted >= 10);
+  check('sticker_tricky_perfect', state.player.trickyPerfectCount >= 1);
+
+  // Valgfri utfordring (Lynrunde)
+  check('sticker_lightning_first', state.player.lightningRoundsCompleted >= 1 || state.player.lightningBestScore > 0);
+  check('sticker_lightning_10', state.player.lightningBestScore >= 10);
+  check('sticker_lightning15', state.player.lightningBestScore >= 15);
+  check('sticker_lightning_25', state.player.lightningBestScore >= 25);
+  check('sticker_lightning_5rounds', state.player.lightningRoundsCompleted >= 5);
+
+  // Eget tryllebrygg
+  check('sticker_brew_first', state.player.customRoundsCompleted >= 1);
+  check('sticker_brew_5', state.player.customRoundsCompleted >= 5);
+
+  // Kampanje
   check('sticker_first_level', completedLevels.length >= 1);
   check('sticker_perfect', completedLevels.some(([, p]) => p.stars >= 3));
   check('sticker_world1', isWorldDone(1));
@@ -89,9 +327,14 @@ export function evaluateNewlyEarnedStickers(state: GameState): string[] {
   check('sticker_world6', isWorldDone(6));
   check('sticker_world8', isWorldDone(8));
   check('sticker_world10', isWorldDone(10));
+
+  // Milepæler
   check('sticker_streak3', state.player.streakDays >= 3);
+  check('sticker_streak7', state.player.streakDays >= 7);
   check('sticker_notes50', totalCorrect >= 50);
-  check('sticker_lightning15', state.player.lightningBestScore >= 15);
+  check('sticker_notes150', totalCorrect >= 150);
+  // Starter gets 2 free wardrobe items (scarf + classic instrument), so >= 5 means 3 unlocked new items
+  check('sticker_wardrobe_3', ownedWardrobeCount >= 5);
 
   return newlyEarned;
 }

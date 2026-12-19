@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Delete, Loader2, Sparkles, Wand2 } from 'lucide-react';
-import { playSparkleSuccess, unlockAudio } from '../audio/cornetAudio';
+import { playSparkleSuccess, unlockAudio } from '../audio/brassAudio';
+import { INSTRUMENT_LIST, getInstrumentConfig } from '../data/instruments';
 import { MAGIC_SYMBOLS, OWL_HOUSES } from '../data/rewards';
 import { loginPlayerRemote, registerPlayerRemote } from '../lib/supabase';
-import type { GameState, NotationSystem, OwlHouse } from '../types/game';
+import type { GameState, InstrumentId, NotationSystem, OwlHouse } from '../types/game';
 import { OwlMascot } from './OwlMascot';
 
 interface WelcomeScreenProps {
@@ -14,10 +15,13 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onAuthenticated })
   const [tab, setTab] = useState<'register' | 'login'>('register');
   const [displayName, setDisplayName] = useState('');
   const [selectedSymbols, setSelectedSymbols] = useState<string[]>([]);
+  const [instrument, setInstrument] = useState<InstrumentId>('cornet');
   const [owlHouse, setOwlHouse] = useState<OwlHouse>('crimson');
   const [notationSystem, setNotationSystem] = useState<NotationSystem>('international');
   const [loading, setLoading] = useState(false);
   const [errorNb, setErrorNb] = useState<string | null>(null);
+
+  const selectedInstConfig = getInstrumentConfig(instrument);
 
   const handleSymbolTap = (id: string) => {
     unlockAudio();
@@ -55,6 +59,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onAuthenticated })
               magicCode,
               owlHouse,
               notationSystem,
+              instrument,
             })
           : await loginPlayerRemote({
               displayName: trimmed,
@@ -88,6 +93,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onAuthenticated })
         <div className="mb-5 flex flex-col items-center text-center">
           <OwlMascot
             house={owlHouse}
+            instrumentType={instrument}
             equipped={{
               hat: 'hat_wizard',
               scarf: `scarf_${owlHouse}`,
@@ -102,7 +108,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onAuthenticated })
             Tryllenotene
           </h1>
           <p className="mt-1.5 text-base font-semibold text-slate-200">
-            Magisk notespill for unge kornettister ✨
+            Magisk notespill for unge {selectedInstConfig.playerNounNb} ✨
           </p>
         </div>
 
@@ -156,11 +162,53 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onAuthenticated })
               />
             </div>
 
+            {/* Instrument Picker (only on register) */}
+            {tab === 'register' && (
+              <div>
+                <label className="text-xs font-extrabold uppercase tracking-wider text-amber-300">
+                  2. Hvilket instrument spiller du?
+                </label>
+                <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {INSTRUMENT_LIST.map((inst) => {
+                    const active = instrument === inst.id;
+                    return (
+                      <button
+                        type="button"
+                        key={inst.id}
+                        onClick={() => {
+                          unlockAudio();
+                          setInstrument(inst.id);
+                        }}
+                        className={`magic-btn flex flex-col items-start rounded-2xl border-2 px-3.5 py-2.5 text-left transition ${
+                          active
+                            ? 'border-amber-300 bg-gradient-to-r from-amber-500/25 to-indigo-800/80 text-white shadow-md shadow-amber-500/15'
+                            : 'border-slate-700/80 bg-slate-900/75 text-slate-200 hover:border-amber-400/50'
+                        }`}
+                      >
+                        <div className="flex w-full items-center justify-between gap-2">
+                          <span className="text-sm font-extrabold text-amber-100">
+                            {active ? '✓ ' : ''}
+                            {inst.nameNb}
+                          </span>
+                          <span className="rounded-lg bg-slate-950/70 px-2 py-0.5 text-[10px] font-extrabold text-amber-300">
+                            {inst.shortKeyNb}
+                          </span>
+                        </div>
+                        <span className="mt-0.5 text-[11px] font-semibold text-slate-300">
+                          {inst.taglineNb}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
             {/* House Picker (only on register) */}
             {tab === 'register' && (
               <div>
                 <label className="text-xs font-extrabold uppercase tracking-wider text-amber-300">
-                  2. Velg fargen på ugle-skjerfet ditt
+                  3. Velg fargen på ugle-skjerfet ditt
                 </label>
                 <div className="mt-2 grid grid-cols-2 gap-2.5">
                   {OWL_HOUSES.map((h) => (
@@ -190,7 +238,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onAuthenticated })
               <div className="flex items-center justify-between">
                 <label className="text-xs font-extrabold uppercase tracking-wider text-amber-300">
                   {tab === 'register'
-                    ? '3. Lag din hemmelige 4-symbolkode'
+                    ? '4. Lag din hemmelige 4-symbolkode'
                     : '2. Trykk din hemmelige 4-symbolkode'}
                 </label>
                 {selectedSymbols.length > 0 && (

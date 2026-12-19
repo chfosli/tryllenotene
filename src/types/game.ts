@@ -1,7 +1,8 @@
+export type InstrumentId = 'cornet' | 'althorn' | 'trombone' | 'baritone' | 'tuba';
 export type NotationSystem = 'international' | 'norwegian';
-export type SoundTransposition = 'bb_cornet' | 'concert_c';
+export type SoundTransposition = 'instrument_native' | 'bb_cornet' | 'concert_c';
 export type OwlHouse = 'crimson' | 'sapphire' | 'emerald' | 'amber';
-export type Accidental = '' | '#' | 'b' | 'n'; // 'n' = natural (♮) shown explicitly
+export type Accidental = '' | '#' | 'b' | 'n';
 
 export type KeySignatureId = 'C' | 'G' | 'D' | 'A' | 'F' | 'Bb' | 'Eb';
 
@@ -9,56 +10,45 @@ export interface KeySignatureDef {
   id: KeySignatureId;
   nameNb: string;
   shortLabelNb: string;
-  accidentalsCount: number; // positive = sharps, negative = flats
+  accidentalsCount: number;
   sharps: ('F' | 'C' | 'G')[];
   flats: ('B' | 'E' | 'A')[];
-  /** Staff steps where key signature symbols sit in treble clef */
   symbolSteps: number[];
   symbolType: '#' | 'b' | null;
   explanationNb: string;
 }
 
-export interface CornetFingeringDef {
-  /** Which of the 3 cornet valves (1, 2, 3) are pressed down */
+export interface BrassFingeringDef {
+  /** Which of the 3 valves (1, 2, 3) are pressed down (for cornet, althorn, baritone, tuba) */
   valves: [boolean, boolean, boolean];
-  /** Short readable label like "0 (Åpen)", "1 – 2", "1 – 3" */
+  /** Short readable valve label like "0 (Åpen!)", "1 – 2", "1 – 3" */
   labelNb: string;
-  /** Optional extra playing tip (e.g. "Bruk rask luft!" or "3. bøyle litt ut") */
+  /** Bb-trombone slide position (1 = all the way in, 7 = all the way out) */
+  slidePosition: 1 | 2 | 3 | 4 | 5 | 6 | 7;
+  /** Optional extra playing tip */
   tipNb?: string;
 }
 
 export interface NoteDefinition {
-  /** Canonical written pitch ID, e.g. 'C4', 'F#4', 'Bb4', 'D5' */
   id: string;
-  /** Diatonic letter: C, D, E, F, G, A, B */
   letter: 'C' | 'D' | 'E' | 'F' | 'G' | 'A' | 'B';
-  /** Accidental inherent to this note: '', '#', or 'b' */
   accidental: '' | '#' | 'b';
-  /** Scientific octave of written note (C4 = Middle C) */
   octave: number;
-  /** Diatonic position on treble staff where E4 (line 1) = 0 */
   staffStep: number;
-  /** Written MIDI note number (C4 = 60). Bb cornet sounds 2 semitones lower. */
   writtenMidi: number;
-  /** Gentle color used for beginner color-coding */
   color: string;
-  /** Child-friendly Norwegian register label, e.g. "Midt-C", "Høy D", "Lav G" */
   registerLabelNb: string;
-  /** Warm Norwegian mnemonic / rule for the learning parchment */
+  /** Visual/position mnemonic (instrument-neutral; instrument fingering sentence is appended dynamically) */
   mnemonicNb: string;
-  /** Extra fun visual clue */
   positionHintNb: string;
-  /** Optional enharmonic partner ID (e.g. F#4 <-> Gb4) */
   enharmonicId?: string;
-  /** 3-valve Bb-cornet fingering */
-  fingering: CornetFingeringDef;
+  fingering: BrassFingeringDef;
 }
 
 export type LevelMode = 'identify' | 'place' | 'melody';
 
 export interface MelodyNote {
   noteId: string;
-  /** Show an explicit natural sign (♮) if cancelling key signature */
   showNatural?: boolean;
   durationBeats?: number;
 }
@@ -82,19 +72,12 @@ export interface LevelDef {
   subtitleNb: string;
   mode: LevelMode;
   keySignature: KeySignatureId;
-  /** Notes newly introduced in this level (triggers parchment lesson before first play) */
   newNoteIds: string[];
-  /** Optional concept lessons (e.g. key signature or natural sign) */
   conceptSlides?: LessonSlide[];
-  /** Pool of note IDs tested in this level */
   notePool: string[];
-  /** Optional melody sequence when mode === 'melody' */
   melody?: MelodyNote[];
-  /** Optional note IDs that may appear with explicit natural signs (♮) */
   naturalNoteIds?: string[];
-  /** Number of questions in identify / place modes */
   questionCount: number;
-  /** Coin reward for finishing */
   coinReward: number;
 }
 
@@ -120,6 +103,7 @@ export interface PlayerProfile {
   id: string;
   displayName: string;
   sessionToken: string;
+  instrument: InstrumentId;
   notationSystem: NotationSystem;
   soundTransposition: SoundTransposition;
   showFingering: boolean;
@@ -131,6 +115,10 @@ export interface PlayerProfile {
   streakShields: number;
   lastPracticeDate: string | null;
   lightningBestScore: number;
+  trickyRoundsCompleted: number;
+  trickyPerfectCount: number;
+  customRoundsCompleted: number;
+  lightningRoundsCompleted: number;
   parentUnlockedWorld: number;
 }
 
@@ -170,8 +158,11 @@ export interface WardrobeItemDef {
   emoji: string;
 }
 
+export type StickerCategory = 'campaign' | 'tricky' | 'lightning' | 'custom' | 'milestone';
+
 export interface StickerDef {
   id: string;
+  category: StickerCategory;
   nameNb: string;
   descriptionNb: string;
   emoji: string;

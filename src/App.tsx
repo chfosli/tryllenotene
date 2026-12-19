@@ -11,13 +11,14 @@ import {
   UserCog,
 } from 'lucide-react';
 import { ExtraPracticeView } from './components/ExtraPracticeView';
-import { GamePlayView, type RoundOutcome } from './components/GamePlayView';
+import { GamePlayView, type PracticeKind, type RoundOutcome } from './components/GamePlayView';
 import { LessonParchment } from './components/LessonParchment';
 import { OwlMascot } from './components/OwlMascot';
 import { ParentCornerView } from './components/ParentCornerView';
 import { WardrobeView } from './components/WardrobeView';
 import { WelcomeScreen } from './components/WelcomeScreen';
 import { WorldMapView } from './components/WorldMapView';
+import { getInstrumentConfig } from './data/instruments';
 import { STICKERS, evaluateNewlyEarnedStickers } from './data/rewards';
 import { ALL_LEVELS } from './data/worlds';
 import {
@@ -32,6 +33,7 @@ import {
 import type {
   EquippedItems,
   GameState,
+  InstrumentId,
   LevelDef,
   NotationSystem,
   SoundTransposition,
@@ -63,18 +65,17 @@ export function App() {
   const [activeSession, setActiveSession] = useState<{
     level: LevelDef;
     stage: 'lesson' | 'play';
+    practiceKind: PracticeKind;
     isLightning?: boolean;
     isCustom?: boolean;
   } | null>(null);
 
   const [stickerToast, setStickerToast] = useState<string | null>(null);
 
-  // Scroll cleanly to top whenever switching screens or tabs
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [activeTab, activeSession?.level.id, activeSession?.stage, Boolean(gameState)]);
 
-  // Resume automatically from localStorage + refresh from Supabase
   useEffect(() => {
     let cancelled = false;
     async function init() {
@@ -116,6 +117,16 @@ export function App() {
 
   const maxTotalStars = ALL_LEVELS.length * 3;
 
+  const showNewStickerToast = (newStickerIds: string[]) => {
+    if (newStickerIds.length === 0) return;
+    const first = STICKERS.find((s) => s.id === newStickerIds[0]);
+    if (first) {
+      const extra = newStickerIds.length > 1 ? ` (+${newStickerIds.length - 1} til!)` : '';
+      setStickerToast(`${first.emoji} Nytt klistremerke: ${first.nameNb}${extra}`);
+      setTimeout(() => setStickerToast(null), 5000);
+    }
+  };
+
   const pushSync = async (nextState: GameState, payload: SyncPayload) => {
     setGameState(nextState);
     saveLocalGameState(nextState);
@@ -146,17 +157,19 @@ export function App() {
     setActiveSession({
       level,
       stage: shouldShowLesson ? 'lesson' : 'play',
+      practiceKind: 'campaign',
       isLightning: false,
       isCustom: false,
     });
   };
 
-  const handleStartCustomLevel = (level: LevelDef, isLightning = false) => {
+  const handleStartCustomLevel = (level: LevelDef, practiceKind: PracticeKind) => {
     setActiveSession({
       level,
       stage: 'play',
-      isLightning,
-      isCustom: true,
+      practiceKind,
+      isLightning: practiceKind === 'lightning',
+      isCustom: practiceKind !== 'campaign',
     });
   };
 
@@ -207,13 +220,22 @@ export function App() {
       if (gap === 1) {
         streakDays += 1;
       } else if (gap === 2 && streakShields > 0) {
-        // Magic shield saves her streak!
         streakShields -= 1;
         streakDays += 1;
       } else if (gap > 1) {
         streakDays = 1;
       }
     }
+
+    const trickyRoundsCompleted =
+      gameState.player.trickyRoundsCompleted + (outcome.practiceKind === 'tricky' ? 1 : 0);
+    const trickyPerfectCount =
+      gameState.player.trickyPerfectCount +
+      (outcome.practiceKind === 'tricky' && outcome.accuracy === 100 ? 1 : 0);
+    const customRoundsCompleted =
+      gameState.player.customRoundsCompleted + (outcome.practiceKind === 'custom' ? 1 : 0);
+    const lightningRoundsCompleted =
+      gameState.player.lightningRoundsCompleted + (outcome.practiceKind === 'lightning' ? 1 : 0);
 
     const nextPlayer = {
       ...gameState.player,
@@ -224,13 +246,16 @@ export function App() {
       lightningBestScore: outcome.isLightning
         ? Math.max(gameState.player.lightningBestScore, outcome.correctCount)
         : gameState.player.lightningBestScore,
+      trickyRoundsCompleted,
+      trickyPerfectCount,
+      customRoundsCompleted,
+      lightningRoundsCompleted,
     };
 
-    // Update level progress (for campaign levels)
     const nextLevelProgress = { ...gameState.levelProgress };
     const levelUpdates: SyncPayload['levelUpdates'] = [];
 
-    if (!outcome.isCustom && !outcome.isLightning) {
+    if (outcome.practiceKind === 'campaign') {
       const prev = nextLevelProgress[outcome.levelId] ?? {
         stars: 0,
         bestAccuracy: 0,
@@ -255,7 +280,6 @@ export function App() {
       });
     }
 
-    // Update note stats
     const nextNoteStats = { ...gameState.noteStats };
     for (const d of outcome.noteDeltas) {
       const prev = nextNoteStats[d.noteId] ?? {
@@ -277,7 +301,6 @@ export function App() {
       noteStats: nextNoteStats,
     };
 
-    // Evaluate newly earned stickers!
     const newStickerIds = evaluateNewlyEarnedStickers(draftState);
     const newRewards = newStickerIds.map((id) => ({ id, type: 'sticker' as const }));
     const nextUnlockedRewards = [
@@ -285,13 +308,7 @@ export function App() {
       ...newRewards.map((r) => ({ ...r, unlockedAt: new Date().toISOString() })),
     ];
 
-    if (newStickerIds.length > 0) {
-      const first = STICKERS.find((s) => s.id === newStickerIds[0]);
-      if (first) {
-        setStickerToast(`${first.emoji} Nytt klistremerke: ${first.nameNb}!`);
-        setTimeout(() => setStickerToast(null), 5000);
-      }
-    }
+    showNewStickerToast(newStickerIds);
 
     const finalState: GameState = {
       ...draftState,
@@ -305,6 +322,10 @@ export function App() {
         streakShields: nextPlayer.streakShields,
         lastPracticeDate: nextPlayer.lastPracticeDate,
         lightningBestScore: nextPlayer.lightningBestScore,
+        trickyRoundsCompleted: nextPlayer.trickyRoundsCompleted,
+        trickyPerfectCount: nextPlayer.trickyPerfectCount,
+        customRoundsCompleted: nextPlayer.customRoundsCompleted,
+        lightningRoundsCompleted: nextPlayer.lightningRoundsCompleted,
       },
       levelUpdates,
       noteDeltas: outcome.noteDeltas,
@@ -320,22 +341,36 @@ export function App() {
       [item.slot]: item.id,
     };
 
-    const nextState: GameState = {
+    const draftRewards = [
+      ...gameState.unlockedRewards,
+      { id: item.id, type: 'wardrobe' as const, unlockedAt: new Date().toISOString() },
+    ];
+
+    const draftState: GameState = {
       ...gameState,
       player: {
         ...gameState.player,
         coins: nextCoins,
         equippedItems: nextEquipped,
       },
+      unlockedRewards: draftRewards,
+    };
+
+    const newStickerIds = evaluateNewlyEarnedStickers(draftState);
+    const stickerRewards = newStickerIds.map((id) => ({ id, type: 'sticker' as const }));
+    showNewStickerToast(newStickerIds);
+
+    const finalState: GameState = {
+      ...draftState,
       unlockedRewards: [
-        ...gameState.unlockedRewards,
-        { id: item.id, type: 'wardrobe', unlockedAt: new Date().toISOString() },
+        ...draftRewards,
+        ...stickerRewards.map((r) => ({ ...r, unlockedAt: new Date().toISOString() })),
       ],
     };
 
-    void pushSync(nextState, {
+    void pushSync(finalState, {
       playerUpdates: { coins: nextCoins, equippedItems: nextEquipped },
-      newRewards: [{ id: item.id, type: 'wardrobe' }],
+      newRewards: [{ id: item.id, type: 'wardrobe' }, ...stickerRewards],
     });
   };
 
@@ -353,6 +388,7 @@ export function App() {
   };
 
   const handleUpdateSettings = (patch: {
+    instrument?: InstrumentId;
     notationSystem?: NotationSystem;
     soundTransposition?: SoundTransposition;
     showFingering?: boolean;
@@ -384,6 +420,8 @@ export function App() {
     return <WelcomeScreen onAuthenticated={handleAuthenticated} />;
   }
 
+  const inst = getInstrumentConfig(gameState.player.instrument);
+
   return (
     <div className="starry-bg flex min-h-screen flex-col">
       {/* Sticker Unlocked Toast */}
@@ -403,6 +441,7 @@ export function App() {
                 <OwlMascot
                   equipped={gameState.player.equippedItems}
                   house={gameState.player.owlHouse}
+                  instrumentType={gameState.player.instrument}
                   size="sm"
                   className="!h-11 !w-11"
                 />
@@ -412,7 +451,7 @@ export function App() {
                   Tryllenotene
                 </h1>
                 <div className="text-xs font-bold text-slate-300">
-                  {gameState.player.displayName} ·{' '}
+                  {gameState.player.displayName} · {inst.nameNb} ·{' '}
                   {gameState.player.notationSystem === 'international' ? 'B/B♭' : 'H/B'}
                 </div>
               </div>
@@ -482,6 +521,7 @@ export function App() {
             <GamePlayView
               level={activeSession.level}
               player={gameState.player}
+              practiceKind={activeSession.practiceKind}
               isLightning={activeSession.isLightning}
               isCustom={activeSession.isCustom}
               hasLesson={

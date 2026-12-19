@@ -1,7 +1,7 @@
 {
-  "name": "Tryllenotene – Magisk kornettspill",
+  "name": "Tryllenotene – Magisk korps- og notespill",
   "short_name": "Tryllenotene",
-  "description": "Et magisk og morsomt notespill for unge kornettister på nettbrett.",
+  "description": "Et magisk og morsomt notespill for unge korpsmusikanter på kornett, althorn, trombone, baryton og tuba.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0e0d24",

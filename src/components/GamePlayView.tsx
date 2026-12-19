@@ -13,13 +13,13 @@ import {
   Wand2,
 } from 'lucide-react';
 import {
-  playCornetNote,
+  playBrassNote,
   playGentleNudge,
   playLevelFanfare,
   playMelodySequence,
   playSparkleSuccess,
   unlockAudio,
-} from '../audio/cornetAudio';
+} from '../audio/brassAudio';
 import {
   KEY_SIGNATURES,
   formatNoteName,
@@ -29,12 +29,15 @@ import {
   getPitchClassKey,
 } from '../data/notes';
 import type { LevelDef, NoteDefinition, PlayerProfile } from '../types/game';
-import { CornetFingering } from './CornetFingering';
+import { InstrumentFingering } from './InstrumentFingering';
 import { MusicStaff } from './MusicStaff';
 import { OwlMascot } from './OwlMascot';
 
+export type PracticeKind = 'campaign' | 'tricky' | 'custom' | 'lightning';
+
 export interface RoundOutcome {
   levelId: string;
+  practiceKind: PracticeKind;
   isLightning?: boolean;
   isCustom?: boolean;
   stars: number;
@@ -48,6 +51,7 @@ export interface RoundOutcome {
 interface GamePlayViewProps {
   level: LevelDef;
   player: PlayerProfile;
+  practiceKind?: PracticeKind;
   isLightning?: boolean;
   isCustom?: boolean;
   hasLesson?: boolean;
@@ -73,6 +77,7 @@ const NATURAL_LETTERS: NoteDefinition['letter'][] = ['C', 'D', 'E', 'F', 'G', 'A
 export const GamePlayView: React.FC<GamePlayViewProps> = ({
   level,
   player,
+  practiceKind = 'campaign',
   isLightning = false,
   isCustom = false,
   hasLesson = false,
@@ -232,6 +237,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
 
     const outcome: RoundOutcome = {
       levelId: level.id,
+      practiceKind,
       isLightning,
       isCustom,
       stars,
@@ -247,7 +253,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
 
     if (level.mode === 'melody' && level.melody) {
       setTimeout(() => {
-        playMelodySequence(level.melody!, player.soundTransposition, 126);
+        playMelodySequence(level.melody!, player.instrument, player.soundTransposition, 126);
       }, 280);
     } else {
       playLevelFanfare();
@@ -299,7 +305,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
       recordStat(currentNote.id, true);
       const wasFirstTry = !hadWrongOnCurrent;
       setStreakInRound((s) => s + 1);
-      playCornetNote(currentNote.id, player.soundTransposition, level.mode === 'melody' ? 0.55 : 0.7);
+      playBrassNote(currentNote.id, player.instrument, player.soundTransposition, level.mode === 'melody' ? 0.55 : 0.7);
       if (level.mode !== 'melody') {
         playSparkleSuccess();
       }
@@ -336,7 +342,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
       recordStat(currentNote.id, true);
       const wasFirstTry = !hadWrongOnCurrent;
       setStreakInRound((s) => s + 1);
-      playCornetNote(currentNote.id, player.soundTransposition, 0.72);
+      playBrassNote(currentNote.id, player.instrument, player.soundTransposition, 0.72);
       playSparkleSuccess();
       setFeedback({
         type: 'correct',
@@ -374,6 +380,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
           <OwlMascot
             equipped={player.equippedItems}
             house={player.owlHouse}
+            instrumentType={player.instrument}
             mood="cheering"
             size="lg"
             className="animate-float"
@@ -424,7 +431,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
             <button
               onClick={() => {
                 unlockAudio();
-                playMelodySequence(level.melody!, player.soundTransposition, 122);
+                playMelodySequence(level.melody!, player.instrument, player.soundTransposition, 122);
               }}
               className="magic-btn mt-5 flex items-center gap-2 rounded-2xl border border-sky-400/40 bg-sky-500/20 px-5 py-3 text-base font-bold text-sky-100"
             >
@@ -529,7 +536,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
           <button
             onClick={() => {
               unlockAudio();
-              playCornetNote(currentNote.id, player.soundTransposition, 0.75);
+              playBrassNote(currentNote.id, player.instrument, player.soundTransposition, 0.75);
             }}
             className="magic-btn flex items-center gap-1.5 rounded-xl border border-sky-400/40 bg-sky-500/20 px-3 py-1.5 text-xs font-bold text-sky-100"
           >
@@ -595,7 +602,11 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
 
         {showFingeringHint && player.showFingering && (
           <div className="shrink-0">
-            <CornetFingering noteId={currentNote.id} compact />
+            <InstrumentFingering
+              noteId={currentNote.id}
+              instrument={player.instrument}
+              compact
+            />
           </div>
         )}
       </div>

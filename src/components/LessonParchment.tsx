@@ -1,9 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import { Volume2, Sparkles, ArrowRight, CheckCircle2 } from 'lucide-react';
-import { playCornetNote, playGentleNudge, playSparkleSuccess, unlockAudio } from '../audio/cornetAudio';
+import { playBrassNote, playGentleNudge, playSparkleSuccess, unlockAudio } from '../audio/brassAudio';
+import { getFullNoteMnemonicNb, getInstrumentConfig } from '../data/instruments';
 import { formatNoteName, getNoteById, getPitchClassKey } from '../data/notes';
 import type { LessonSlide, LevelDef, PlayerProfile } from '../types/game';
-import { CornetFingering } from './CornetFingering';
+import { InstrumentFingering } from './InstrumentFingering';
 import { MusicStaff } from './MusicStaff';
 import { OwlMascot } from './OwlMascot';
 
@@ -20,7 +21,8 @@ export const LessonParchment: React.FC<LessonParchmentProps> = ({
   onCompleteLesson,
   onBack,
 }) => {
-  // Build slides: concept slides first, then one dedicated slide per newly introduced note
+  const inst = getInstrumentConfig(player.instrument);
+
   const slides: LessonSlide[] = useMemo(() => {
     const list: LessonSlide[] = [];
     if (level.conceptSlides) {
@@ -36,24 +38,24 @@ export const LessonParchment: React.FC<LessonParchmentProps> = ({
         titleNb: showReg
           ? `Ny tryllenote: ${displayName} (${note.registerLabelNb})`
           : `Ny tryllenote: ${displayName}`,
-        bodyNb: note.mnemonicNb,
+        bodyNb: getFullNoteMnemonicNb(note, player.instrument),
         tipNb: note.positionHintNb,
         keySignature: level.keySignature,
       });
     }
     return list;
-  }, [level, player.notationSystem]);
+  }, [level, player.notationSystem, player.instrument]);
 
   const [slideIdx, setSlideIdx] = useState(0);
   const [inWarmup, setInWarmup] = useState(false);
   const [warmupIdx, setWarmupIdx] = useState(0);
   const [warmupFeedback, setWarmupFeedback] = useState<'idle' | 'correct' | 'wrong'>('idle');
 
-  // Build 2 safe warm-up check questions on the newly introduced notes
   const warmupTargets = useMemo(() => {
-    const candidates = level.newNoteIds.length > 0
-      ? level.newNoteIds
-      : (level.conceptSlides?.flatMap((c) => c.exampleNoteIds ?? []) ?? level.notePool.slice(0, 2));
+    const candidates =
+      level.newNoteIds.length > 0
+        ? level.newNoteIds
+        : (level.conceptSlides?.flatMap((c) => c.exampleNoteIds ?? []) ?? level.notePool.slice(0, 2));
     if (candidates.length === 0) return [];
     if (candidates.length === 1) return [candidates[0], candidates[0]];
     return candidates.slice(0, 2);
@@ -63,7 +65,6 @@ export const LessonParchment: React.FC<LessonParchmentProps> = ({
   const currentWarmupNoteId = warmupTargets[warmupIdx];
   const currentWarmupNote = currentWarmupNoteId ? getNoteById(currentWarmupNoteId) : null;
 
-  // Options for warmup (target + up to 2 distractors from level pool)
   const warmupOptions = useMemo(() => {
     if (!currentWarmupNote) return [];
     const seen = new Set<string>([getPitchClassKey(currentWarmupNote.letter, currentWarmupNote.accidental)]);
@@ -81,14 +82,13 @@ export const LessonParchment: React.FC<LessonParchmentProps> = ({
         opts.push({ key: k, label: formatNoteName(n, player.notationSystem) });
       }
     }
-    // Stable sort alphabetically so target isn't always first
     return opts.sort((a, b) => a.label.localeCompare(b.label));
   }, [currentWarmupNote, level.notePool, player.notationSystem]);
 
   const handlePlaySound = (noteId?: string) => {
     unlockAudio();
     if (noteId) {
-      playCornetNote(noteId, player.soundTransposition, 0.85);
+      playBrassNote(noteId, player.instrument, player.soundTransposition, 0.85);
     }
   };
 
@@ -111,7 +111,7 @@ export const LessonParchment: React.FC<LessonParchmentProps> = ({
     const targetKey = getPitchClassKey(currentWarmupNote.letter, currentWarmupNote.accidental);
     if (choiceKey === targetKey) {
       setWarmupFeedback('correct');
-      playCornetNote(currentWarmupNote.id, player.soundTransposition, 0.65);
+      playBrassNote(currentWarmupNote.id, player.instrument, player.soundTransposition, 0.65);
       playSparkleSuccess();
       setTimeout(() => {
         if (warmupIdx < warmupTargets.length - 1) {
@@ -155,6 +155,7 @@ export const LessonParchment: React.FC<LessonParchmentProps> = ({
             <OwlMascot
               equipped={player.equippedItems}
               house={player.owlHouse}
+              instrumentType={player.instrument}
               mood="teaching"
               size="md"
               className="animate-float shrink-0"
@@ -178,7 +179,7 @@ export const LessonParchment: React.FC<LessonParchmentProps> = ({
             </div>
           </div>
 
-          {/* Visual Staff + Optional Cornet Valve Fingering */}
+          {/* Visual Staff + Optional Brass Fingering / Slide Position */}
           <div className="mt-5 flex flex-col items-center gap-4 md:flex-row">
             <div className="w-full flex-1">
               <MusicStaff
@@ -192,14 +193,18 @@ export const LessonParchment: React.FC<LessonParchmentProps> = ({
                 highlightStep={
                   currentSlide.noteId ? getNoteById(currentSlide.noteId).staffStep : undefined
                 }
-                highlightKeySignature={currentSlide.kind === 'concept' && Boolean(currentSlide.keySignature && currentSlide.keySignature !== 'C')}
+                highlightKeySignature={
+                  currentSlide.kind === 'concept' &&
+                  Boolean(currentSlide.keySignature && currentSlide.keySignature !== 'C')
+                }
               />
             </div>
 
             {player.showFingering && (currentSlide.noteId ?? currentSlide.exampleNoteIds?.[0]) && (
               <div className="shrink-0">
-                <CornetFingering
+                <InstrumentFingering
                   noteId={(currentSlide.noteId ?? currentSlide.exampleNoteIds?.[0])!}
+                  instrument={player.instrument}
                 />
               </div>
             )}
@@ -213,7 +218,7 @@ export const LessonParchment: React.FC<LessonParchmentProps> = ({
                 className="magic-btn flex items-center gap-2.5 rounded-2xl border-2 border-sky-400/50 bg-sky-500/20 px-5 py-3.5 text-base font-bold text-sky-100 hover:bg-sky-500/30"
               >
                 <Volume2 className="h-5 w-5 text-sky-300" />
-                Hør kornett-tonen!
+                {inst.hearButtonNb}
               </button>
             ) : (
               <div />
@@ -238,6 +243,7 @@ export const LessonParchment: React.FC<LessonParchmentProps> = ({
               <OwlMascot
                 equipped={player.equippedItems}
                 house={player.owlHouse}
+                instrumentType={player.instrument}
                 mood={warmupFeedback === 'correct' ? 'cheering' : 'happy'}
                 size="sm"
               />
